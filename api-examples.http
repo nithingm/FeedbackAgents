@@ -1,0 +1,176 @@
+### Turn Engine API Examples
+### Use with REST Client extension in VS Code or similar tools
+
+@baseUrl = http://localhost:8000
+@apiKey = your_api_key_here
+
+### Health Check
+GET {{baseUrl}}/healthz
+
+### Root Endpoint
+GET {{baseUrl}}/
+
+### 1. Start a new session
+POST {{baseUrl}}/turn
+X-Api-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "session_id": "session-demo-001",
+  "customer_id": "customer-123",
+  "user_message": "start"
+}
+
+### 2. User describes their task
+POST {{baseUrl}}/turn
+X-Api-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "session_id": "session-demo-001",
+  "customer_id": "customer-123",
+  "user_message": "I was trying to export my customer data to CSV"
+}
+
+### 3. User describes the issue
+POST {{baseUrl}}/turn
+X-Api-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "session_id": "session-demo-001",
+  "customer_id": "customer-123",
+  "user_message": "The export kept timing out after 30 seconds"
+}
+
+### 4. User describes impact
+POST {{baseUrl}}/turn
+X-Api-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "session_id": "session-demo-001",
+  "customer_id": "customer-123",
+  "user_message": "It's blocking my work completely. I can't proceed without this data."
+}
+
+### 5. User describes time cost
+POST {{baseUrl}}/turn
+X-Api-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "session_id": "session-demo-001",
+  "customer_id": "customer-123",
+  "user_message": "I've spent about 2 hours trying different approaches"
+}
+
+### 6. User describes workarounds
+POST {{baseUrl}}/turn
+X-Api-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "session_id": "session-demo-001",
+  "customer_id": "customer-123",
+  "user_message": "I tried exporting smaller batches but that didn't work either"
+}
+
+### 7. User provides NPS score
+POST {{baseUrl}}/turn
+X-Api-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "session_id": "session-demo-001",
+  "customer_id": "customer-123",
+  "user_message": "I'd give it a 4 out of 10"
+}
+
+### 8. User explains NPS reason
+POST {{baseUrl}}/turn
+X-Api-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "session_id": "session-demo-001",
+  "customer_id": "customer-123",
+  "user_message": "The product is good but this export issue is really frustrating"
+}
+
+### 9. User provides resolution preference
+POST {{baseUrl}}/turn
+X-Api-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "session_id": "session-demo-001",
+  "customer_id": "customer-123",
+  "user_message": "I need this fixed ASAP, can someone call me back in 15 minutes?"
+}
+
+### 10. User provides email
+POST {{baseUrl}}/turn
+X-Api-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "session_id": "session-demo-001",
+  "customer_id": "customer-123",
+  "user_message": "My email is john.doe@example.com"
+}
+
+### 11. User provides consent
+POST {{baseUrl}}/turn
+X-Api-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "session_id": "session-demo-001",
+  "customer_id": "customer-123",
+  "user_message": "Yes, you can contact me at that email"
+}
+
+### Get Session State
+GET {{baseUrl}}/session/session-demo-001
+X-Api-Key: {{apiKey}}
+
+### Delete Session
+DELETE {{baseUrl}}/session/session-demo-001
+X-Api-Key: {{apiKey}}
+
+### Example with Affect
+POST {{baseUrl}}/turn
+X-Api-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "session_id": "session-affect-001",
+  "customer_id": "customer-456",
+  "user_message": "This is really frustrating!",
+  "affect": {
+    "arousal": "high",
+    "valence": "neg"
+  }
+}
+
+### Example - Missing API Key (should return 401)
+POST {{baseUrl}}/turn
+Content-Type: application/json
+
+{
+  "session_id": "session-test",
+  "customer_id": "customer-test",
+  "user_message": "test"
+}
+
+### Example - Invalid Request (should return 400)
+POST {{baseUrl}}/turn
+X-Api-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "session_id": "",
+  "customer_id": "customer-test"
+}
+

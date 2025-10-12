@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: turn-engine-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - turn-engine-network
+
+  turn-engine:
+    build: .
+    container_name: turn-engine-api
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - MODEL=${MODEL:-gpt-4o-mini}
+      - TEMPERATURE=${TEMPERATURE:-0.7}
+      - MAX_TOKENS=${MAX_TOKENS:-500}
+      - TURN_API_KEY=${TURN_API_KEY}
+      - REDIS_URL=redis://redis:6379/0
+      - SESSION_TTL=${SESSION_TTL:-7200}
+      - HOST=0.0.0.0
+      - PORT=8000
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - ENVIRONMENT=${ENVIRONMENT:-production}
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - turn-engine-network
+    restart: unless-stopped
+
+volumes:
+  redis_data:
+
+networks:
+  turn-engine-network:
+    driver: bridge
+
