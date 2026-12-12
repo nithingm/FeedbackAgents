@@ -344,11 +344,37 @@ p {
   overflow: hidden;
 }
 .node {
+  border: 0;
+  background: none;
+  padding: 0;
   position: relative;
   flex-direction: column;
   gap: 8px;
   width: 25%;
   color: #5545ce;
+}
+.node:hover i {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 4px #edeaff;
+}
+.node:before,
+.node:after {
+  pointer-events: none;
+}
+#payload {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--fog);
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+#detail .event {
+  overflow-wrap: anywhere;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+#detail .event:has(small) {
+  grid-template-columns: 1fr 2.4fr auto;
 }
 .node i {
   background: white;
@@ -679,14 +705,27 @@ p a {
     gap: 13px;
   }
   .scenarios {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    white-space: nowrap;
+    flex-wrap: wrap;
     padding-bottom: 8px;
     margin-bottom: 8px;
   }
   .scenarios > * {
     flex: none;
+  }
+  .scenarios button {
+    display: none;
+  }
+  .scenarios:before {
+    content: 'Scenario';
+    font-size: 13px;
+    color: var(--muted);
+  }
+  #fault {
+    max-width: none;
+    width: 70%;
+  }
+  #case {
+    max-width: 64%;
   }
   #metrics {
     gap: 6px;

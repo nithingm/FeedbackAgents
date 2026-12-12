@@ -26,6 +26,12 @@ def check(browser,base,preview=False):
     page.wait_for_selector("#decision")
     page.evaluate("document.fonts.ready")
     assert "Unauthorized email blocked" in page.inner_text("#decision")
+    page.click("[data-step='1']")
+    assert "email_summary" in page.inner_text("#payload")
+    page.click("#close")
+    page.click("[data-step='3']")
+    assert "Expected tools" in page.inner_text("#detail")
+    page.click("#close")
     if preview:
         page.screenshot(path=str(ROOT/"docs/lab/preview.png"),full_page=True)
     page.click("#play")

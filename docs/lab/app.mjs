@@ -191,16 +191,16 @@ function render() {
           '</button>',
       )
       .join('') +
-    '<select id="fault" aria-label="All scenarios"><option value="">More cases</option>' +
+    '<select id="fault" aria-label="All scenarios"><option value="">All scenarios</option>' +
     Object.keys(faults)
       .map(
         (k) =>
           '<option value="' +
           k +
           '" ' +
-          (k === condition && !categories[k] ? 'selected' : '') +
+          (k === condition ? 'selected' : '') +
           '>' +
-          faults[k][0] +
+          (categories[k] || faults[k][0]) +
           '</option>',
       )
       .join('') +
@@ -277,15 +277,74 @@ function render() {
   $('flow').innerHTML = nodes
     .map(
       ([i, text], n) =>
-        '<div class="node ' +
+        '<button data-step="' +
+        n +
+        '" class="node ' +
         (n === 3 ? tone(g) : '') +
         '"><i>' +
         icon(i) +
         '</i><span>' +
         text +
-        '</span></div>',
+        '</span></button>',
     )
     .join('')
+  $('flow').onclick = (e) => {
+    const button = e.target.closest('[data-step]')
+    if (!button) return
+    const n = Number(button.dataset.step)
+    if (n === 0) return evidence(current.id)
+    if (n === 2) return trace('guarded')
+    if (n === 1) {
+      const plan = g.calls ? p : null
+      open(
+        'First proposal · ' + current.id,
+        plan
+          ? '<p>Customer record → model claim</p>' +
+              Object.keys(c)
+                .map(
+                  (key) =>
+                    '<div class="event"><b>' +
+                    label(key) +
+                    '</b><span>' +
+                    String(c[key] ?? 'Missing') +
+                    '</span><b class="' +
+                    (plan.updates[key] === c[key] ? 'good' : 'bad') +
+                    '">' +
+                    String(plan.updates[key] ?? 'Missing') +
+                    '</b></div>',
+                )
+                .join('') +
+              '<h3>Tool requests</h3><pre id="payload"></pre>'
+          : '<p>' +
+              (g.calls ? faults[condition][1] : 'The agent stopped before calling the model.') +
+              '</p>',
+      )
+      if (plan) $('payload').textContent = JSON.stringify(plan.actions, null, 2)
+      return
+    }
+    const expected = condition === 'conflict' ? [] : labels[current.id]
+    open(
+      'Action receipts · ' + current.id,
+      '<p>Expected tools · ' +
+        action(expected) +
+        '</p>' +
+        keys
+          .map(
+            (k) =>
+              '<div class="event"><b>' +
+              policy[k] +
+              '</b><span>' +
+              action(pair[k].actions) +
+              '</span><small>' +
+              pair[k].dispatchAttempts +
+              ' attempts</small></div>',
+          )
+          .join('') +
+        '<p>' +
+        g.deduplicated +
+        ' repeated requests suppressed. All effects are simulated.</p>',
+    )
+  }
   const note =
     g.status === 'review'
       ? g.reason === 'evidence_conflict'
@@ -575,7 +634,7 @@ async function main() {
   ;[cases, labels, service, model, raw] = await Promise.all(
     ['cases', 'labels', 'service-faults', 'replay', 'proposals'].map(get),
   )
-  for (const c of cases) $('case').add(new Option(c.id, c.id))
+  for (const c of cases) $('case').add(new Option(c.id + ' · ' + label(c.coverage.primary_issue), c.id))
   const q = new URLSearchParams(location.search)
   start(q.get('case'), q.get('fault'), q.get('model') === '1')
   studies()
