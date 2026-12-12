@@ -5,7 +5,7 @@ import time
 from fastapi import APIRouter, Depends, HTTPException, status
 from src.models.requests import TurnRequest
 from src.models.responses import TurnResponse, SessionResponse
-from src.services.turn_service import turn_service
+from src.services.turn_service import turn_service, SessionCustomerConflict
 from src.services.llm_service import LLMServiceError, LLMResponseError
 from src.services.session_service import session_service
 from src.middleware.auth import verify_api_key
@@ -16,7 +16,8 @@ logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
-@router.post("/turn", response_model=TurnResponse, tags=["Turn"])
+@router.post("/turn", response_model=TurnResponse, tags=["Turn"],
+             responses={409: {"description": "Session conflict. Start a new session."}})
 async def process_turn(
     request: TurnRequest,
     api_key: str = Depends(verify_api_key)
@@ -68,6 +69,8 @@ async def process_turn(
         
         return response
         
+    except SessionCustomerConflict:
+        raise HTTPException(status_code=409, detail="Session conflict. Start a new session.") from None
     except LLMServiceError as e:
         temporary = e.reason == "provider_unavailable"
         raise HTTPException(

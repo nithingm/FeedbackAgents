@@ -11,7 +11,10 @@ from src.utils.validation import validate_email_address
 
 _EMAIL = re.compile(r"[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 _NEGATION = re.compile(r"\b(?:no|not|never|don['’]t|dont|do not|cannot|can['’]t|cant|stop|revoke|withdraw|without|unsubscribe|opt\s+out)\b", re.I)
-_CONTACT = re.compile(r"\b(?:e-?mails?|contact|follow[ -]?up|messages?|reach|send|consent|permission)\b", re.I)
+_CONTACT = re.compile(
+    r"\b(?:e-?mail(?:s|ing)?|contact(?:ing|ed)?|follow(?:ing)?[ -]?up|messag(?:es?|ing)|"
+    r"reach(?:ing)?|send(?:ing)?|consent|permission)\b", re.I
+)
 _AFFIRMATIVE = re.compile(
     r"^\s*(?:please\s+(?:email|contact|message)\s+me|"
     r"(?:you\s+(?:may|can|have permission to)|i\s+(?:agree|consent|give permission)\s+to)\s+"
@@ -58,7 +61,7 @@ def contact_evidence(history: Iterable[ConversationTurn]) -> Tuple[Optional[str]
         statements = re.split(r"[.!\n]+", instruction)
         negative = any(
             re.search(r"\b(?:unsubscribe|opt[ -]?out|revoke|withdraw)\b", s, re.I)
-            or re.fullmatch(r"\s*(?:no|nope|never|stop)\s*", s, re.I)
+            or re.fullmatch(r"\s*(?:please\s+)?(?:no|nope|never|stop)(?:,?\s+(?:thanks|please))?\s*", s, re.I)
             or (_NEGATION.search(s) and _CONTACT.search(s)) for s in statements
         )
         if negative:

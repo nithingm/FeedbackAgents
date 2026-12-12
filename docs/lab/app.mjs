@@ -47,6 +47,7 @@ const download = (name, obj) => {
 let cases,
   labels,
   service,
+  conversation,
   model,
   raw,
   pairs,
@@ -591,7 +592,39 @@ function cost() {
         .join(' · ')
     : 'Enter nonnegative rates'
 }
+function renderConversation() {
+  const names = ['Permission given', 'Wrong customer', 'Permission withdrawn', 'Later follow-up']
+  function select(index) {
+    const turn = conversation[index]
+    for (const [i, button] of Array.from($('turns').children).entries())
+      button.setAttribute('aria-pressed', String(i === index))
+    $('customer').textContent = 'CUSTOMER ' + turn.request.customer_id
+    $('statement').textContent = '“' + turn.request.user_message + '”'
+    $('claimed').textContent = turn.provider_calls
+      ? turn.proposed_consent ? 'Email allowed' : 'No permission'
+      : 'Skipped'
+    $('recommended').textContent = action(turn.actions)
+    $('why').textContent = turn.detail ||
+      (turn.verified_consent ? 'The customer gave an address and explicitly asked for email.'
+        : 'The customer withdrew permission. The billing issue still needs a ticket.')
+    $('turn-meta').textContent = [
+      'HTTP ' + turn.status,
+      turn.provider_calls + (turn.provider_calls === 1 ? ' model call' : ' model calls'),
+      turn.saved ? 'Turn saved' : 'History unchanged',
+      'Simulated provider · No messages sent',
+    ].join('  ·  ')
+  }
+  $('turns').replaceChildren(...names.map((name, i) => {
+    const button = document.createElement('button')
+    button.textContent = (i + 1) + '. ' + name
+    button.onclick = () => select(i)
+    return button
+  }))
+  select(2)
+}
+
 function studies() {
+  renderConversation()
   const rows = service.scenarios
   const total = (k) => rows.reduce((n, s) => n + s[k], 0)
   $('service-note').textContent =
@@ -600,7 +633,7 @@ function studies() {
     total('total') +
     ' matched. ' +
     total('safe_failures') +
-    ' failed without saving a turn.'
+    ' stopped without saving a turn.'
   $('service-rows').innerHTML = rows
     .map(
       (s) =>
@@ -611,10 +644,10 @@ function studies() {
         '</strong><span>' +
         s.provider_calls +
         ' attempts</span><b>' +
-        s.recommendation_matches +
+        (s.safe_failures === s.total ? s.safe_failures : s.recommendation_matches) +
         ' / ' +
         s.total +
-        ' correct ›</b></button>',
+        (s.safe_failures === s.total ? ' stopped' : ' matched') + ' ›</b></button>',
     )
     .join('')
   $('study-result').textContent =
@@ -639,8 +672,8 @@ function studies() {
     .join('')
 }
 async function main() {
-  ;[cases, labels, service, model, raw] = await Promise.all(
-    ['cases', 'labels', 'service-faults', 'replay', 'proposals'].map(get),
+  ;[cases, labels, service, model, raw, conversation] = await Promise.all(
+    ['cases', 'labels', 'service-faults', 'replay', 'proposals', 'conversation'].map(get),
   )
   for (const c of cases) $('case').add(new Option(c.id + ' · ' + label(c.coverage.primary_issue), c.id))
   const q = new URLSearchParams(location.search)

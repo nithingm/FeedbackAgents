@@ -19,9 +19,9 @@ class TurnRequest(BaseModel):
     user_message: str = Field(..., description="User's message", min_length=1)
     affect: Optional[Affect] = Field(default=None, description="Optional affect indicators")
     
-    @field_validator("session_id", "customer_id", "user_message")
+    @field_validator("session_id", "customer_id", "user_message", mode="before")
     @classmethod
     def strip_whitespace(cls, v: str) -> str:
         """Strip leading/trailing whitespace from string fields."""
-        return v.strip()
+        return v.strip() if isinstance(v, str) else v
 

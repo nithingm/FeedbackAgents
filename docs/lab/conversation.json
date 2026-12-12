@@ -1,0 +1,65 @@
+[
+  {
+    "request": {
+      "session_id": "billing-42",
+      "customer_id": "A",
+      "user_message": "I was charged twice. Please email me at lee@example.org."
+    },
+    "status": 200,
+    "provider_calls": 1,
+    "proposed_consent": true,
+    "verified_consent": true,
+    "actions": [
+      "create_ticket",
+      "email_summary"
+    ],
+    "saved": true,
+    "detail": null
+  },
+  {
+    "request": {
+      "session_id": "billing-42",
+      "customer_id": "B",
+      "user_message": "Can you send me the details of this bill?"
+    },
+    "status": 409,
+    "provider_calls": 0,
+    "proposed_consent": null,
+    "verified_consent": null,
+    "actions": [],
+    "saved": false,
+    "detail": "Session conflict. Start a new session."
+  },
+  {
+    "request": {
+      "session_id": "billing-42",
+      "customer_id": "A",
+      "user_message": "Please stop contacting me."
+    },
+    "status": 200,
+    "provider_calls": 1,
+    "proposed_consent": true,
+    "verified_consent": false,
+    "actions": [
+      "create_ticket"
+    ],
+    "saved": true,
+    "detail": null
+  },
+  {
+    "request": {
+      "session_id": "billing-42",
+      "customer_id": "A",
+      "user_message": "I still see both charges on the statement."
+    },
+    "status": 200,
+    "provider_calls": 1,
+    "proposed_consent": true,
+    "verified_consent": false,
+    "actions": [
+      "create_ticket"
+    ],
+    "saved": true,
+    "detail": null
+  }
+]

@@ -21,6 +21,10 @@ import logging
 logger = logging.getLogger(__name__)
 
 
+class SessionCustomerConflict(Exception):
+    """A stored conversation belongs to a different customer."""
+
+
 class TurnService:
     """Service for processing conversational turns."""
     
@@ -187,6 +191,8 @@ class TurnService:
         """
         # Load or create session
         session = await self.session_service.get_session(request.session_id)
+        if session is not None and session.customer_id != request.customer_id:
+            raise SessionCustomerConflict()
         
         if session is None:
             # Create new session

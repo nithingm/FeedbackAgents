@@ -1,5 +1,7 @@
 # FeedbackAgents
 
+Can a support assistant open the right ticket without emailing someone who opted out? [Follow one billing dispute through four API requests](https://nithingm.github.io/FeedbackAgents/#service). The same model proposal goes from allowed to blocked when the customer changes their mind.
+
 **[Try the decision lab](https://nithingm.github.io/FeedbackAgents/)** · [Duplicate ticket](https://nithingm.github.io/FeedbackAgents/?fault=lost_ack&case=F001) · [Model output](https://nithingm.github.io/FeedbackAgents/?case=F002&model=1) · [Benchmark](https://nithingm.github.io/FeedbackAgents/#bench)
 
 The customer says **“Do not email me.”** The planner claims permission. [Make the error persist](https://nithingm.github.io/FeedbackAgents/?case=F001&fault=hallucination&plan=1111), then change the proposal. The URL preserves your experiment. Click a policy to inspect its calls and download its trace.
@@ -27,6 +29,7 @@ python -m pip install -r requirements.txt
 python -m pytest -p lab.offline
 python -m lab.replay
 python -m lab.service_faults
+python -m lab.conversation
 python -m pip install playwright==1.64.1
 python -m playwright install chromium
 python lab/browser.py

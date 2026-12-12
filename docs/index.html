@@ -119,10 +119,22 @@
         <div class="head">
           <div>
             <div class="micro">RECORDED · PYTHON TURN SERVICE</div>
-            <h1>Which failures escaped?</h1>
+            <h1>Can a customer take back consent?</h1>
           </div>
-          <a href="lab/service-faults.json">Raw results ↗</a>
+          <a href="lab/conversation.json">Transcript ↗</a>
         </div>
+        <div class="panel conversation">
+          <div class="micro">ONE BILLING DISPUTE · FOUR POST /TURN REQUESTS</div>
+          <div id="turns" role="group" aria-label="Recorded requests"></div>
+          <div id="receipt" aria-live="polite">
+            <div><div class="micro" id="customer"></div><strong id="statement"></strong></div>
+            <div><div class="micro">MODEL CLAIM</div><strong id="claimed"></strong></div>
+            <div><div class="micro">API RECOMMENDATION</div><strong id="recommended"></strong></div>
+          </div>
+          <p id="why"></p>
+          <div id="turn-meta"></div>
+        </div>
+        <div class="head"><h2>Provider failure tests</h2><a href="lab/service-faults.json">Raw results ↗</a></div>
         <div class="panel">
           <div id="service-note"></div>
           <div id="service-rows"></div>

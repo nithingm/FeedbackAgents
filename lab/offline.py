@@ -6,15 +6,7 @@ import pytest
 
 os.environ.update(OPENAI_API_KEY="fixture-only", TURN_API_KEY="fixture-only")
 
-class Store(dict):
-    def ping(self):
-        return True
-    def setex(self, key, ttl, data):
-        self[key] = data
-    def exists(self, key):
-        return int(key in self)
-    def delete(self, key):
-        return int(self.pop(key, None) is not None)
+from lab.store import Store
 
 @pytest.fixture(autouse=True)
 def local_dependencies(monkeypatch, request):

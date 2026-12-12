@@ -94,6 +94,15 @@ def check(browser,base,preview=False):
     for tab in ("bench","study","service","lab"):
         page.click(f"nav a[href='#{tab}']")
         page.wait_for_selector("#"+tab)
+        if tab=="service":
+            for i, expected in enumerate(["Ticket + Email","No action","Ticket","Ticket"]):
+                page.locator("#turns button").nth(i).click()
+                assert page.inner_text("#recommended")==expected
+                if i==1:
+                    assert "409" in page.inner_text("#turn-meta")
+                    assert "History unchanged" in page.inner_text("#turn-meta")
+                if i>=2:
+                    assert "withdrew" in page.inner_text("#why")
         for width in [320,390,680,768,941,1024,1440]:
             page.set_viewport_size(dict(width=width,height=850))
             assert page.evaluate("document.documentElement.scrollWidth")<=width,(tab,width)
