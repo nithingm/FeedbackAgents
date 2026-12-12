@@ -22,64 +22,80 @@ def check(browser,base,preview=False):
     page.on("console",lambda msg: errors.append(msg.text[:140]) if msg.type=="error" else None)
     page.on("request",lambda r: requests.append((r.method,r.url)))
     page.goto(base)
-    page.wait_for_selector(".chosen")
+    page.set_default_timeout(6000)
+    page.wait_for_selector("#decision")
     page.evaluate("document.fonts.ready")
-    assert page.locator(".cell").count()==400
-    assert "90%" in page.inner_text("#metrics")
-    assert page.locator("#service-rows strong").count()==8
-    assert "240 of 320" in page.inner_text("#service-note")
-    assert "80 requests failed" in page.inner_text("#service-note")
+    assert "Unauthorized email blocked" in page.inner_text("#decision")
     if preview:
-        page.screenshot(path=str(ROOT/"docs/lab/preview.png"))
-    page.click("#run")
-    page.locator("#status").filter(has_text="800 simulated runs").wait_for()
-    page.click("[data-view=baseline]")
-    assert page.locator(".cell.failed").count()==308
-    page.click("[data-view=guarded]")
-    assert page.locator(".cell.held").count()==40
-    page.locator(".cell.chosen").press("ArrowRight")
-    assert page.input_value("#case")=="F002"
-    page.click(".cell[data-idx='280']")
-    page.click("#inject")
-    assert "receipt" in page.inner_text("#trace-note")
-    assert "No second effect" in page.inner_text("#events")
-    page.click("[data-mode=baseline]")
-    assert "Ticket + Ticket" in page.inner_text("#decision")
-    page.click("[data-mode=guarded]")
+        page.screenshot(path=str(ROOT/"docs/lab/preview.png"),full_page=True)
+    page.click("#play")
+    page.locator("#decision").filter(has_text="Planner").wait_for()
+    page.click("#play")
+    page.click("[data-change=repeat]")
+    assert "Held for review" in page.inner_text("#outcomes")
+    page.click("[data-change=consent]")
+    page.click("[data-change=email]")
+    assert page.locator(".outcome .good").count()==3
+    page.click("#reset")
+    page.click("[data-choice=lost_ack]")
+    assert page.locator("[data-trace=retry] .effects i").count()==2
+    assert page.locator("[data-trace=guarded] .effects i").count()==1
+    page.click("[data-trace=guarded]")
     with page.expect_download() as dl:
         page.click("#otlp")
     spans=json.loads(dl.value.path().read_bytes())["resourceSpans"][0]["scopeSpans"][0]["spans"]
     assert any(s["name"]=="tool.deduplicated" for s in spans)
-    page.goto(base+"?fault=hallucination&case=F001#trace")
-    page.locator("#trace-note").filter(has_text="invented consent").wait_for()
-    assert "Denied" in page.inner_text("#decision")
-    assert "1 calls" not in page.inner_text("#comparison")
-    page.click("[data-mode=baseline]")
-    assert "Ticket + Email" in page.inner_text("#decision")
-    page.click("[data-mode=guarded]")
-    assert "Ticket + Email" not in page.inner_text("#decision")
-    page.click("nav a[href='#overview']")
-    with page.expect_download() as dl:
-        page.click("#export")
-    report=json.loads(dl.value.path().read_bytes())
+    page.keyboard.press("Escape")
+    page.click("#record")
+    page.click("#use")
+    assert "FLAN-T5" in page.inner_text("#proposal")
+    page.click("nav a[href='#bench']")
+    page.wait_for_selector(".cell")
+    page.click("#run")
+    assert page.locator(".cell").count()==400
     recorded=json.loads((ROOT/"docs/lab/results.json").read_bytes())
-    assert report["total"]==recorded["total"] and len(report["pairs"])==400
+    for key,expected in [("baseline",92),("retry",212),("guarded",360)]:
+        page.select_option("#view",key)
+        assert page.locator(".cell.good").count()==expected
     page.click("summary")
-    assert page.locator("tbody tr").count()==40
     page.fill("#in-rate","0")
     page.fill("#out-rate","0")
-    assert "$0.0000" in page.inner_text("#cost")
-    for width in [320,390,680,768,941,1024,1440]:
-        page.set_viewport_size(dict(width=width,height=850))
-        assert page.evaluate("document.documentElement.scrollWidth")<=width,width
+    assert page.inner_text("#cost").count("$0.0000")==3
+    with page.expect_download() as dl:
+        page.click("#export")
+    pairs=json.loads(dl.value.path().read_bytes())["pairs"]
+    for key in ("baseline","retry","guarded"):
+        ref=recorded["retryOnly"] if key=="retry" else recorded["total"][key]
+        assert sum(p[key]["pass"] for p in pairs)==ref["pass"]
+        assert sum(len(p[key]["excess"]) for p in pairs)==ref["excess"]
+    page.click("[data-fault=outage][data-open=F011]")
+    page.wait_for_selector("#lab")
+    assert page.input_value("#case")=="F011"
+    assert "Held for review" in page.inner_text("#outcomes")
+    page.click("nav a[href='#service']")
+    page.click("[data-api=transient_timeout]")
+    page.click("[data-id=F003]")
+    assert "F003" in page.inner_text("#drawer-name")
+    page.click("#close")
+    page.click("nav a[href='#study']")
+    page.click("[data-model=F002]")
+    page.click("#use")
+    assert page.input_value("#case")=="F002"
+    for tab in ("bench","study","service","lab"):
+        page.click(f"nav a[href='#{tab}']")
+        page.wait_for_selector("#"+tab)
+        for width in [320,390,680,768,941,1024,1440]:
+            page.set_viewport_size(dict(width=width,height=850))
+            assert page.evaluate("document.documentElement.scrollWidth")<=width,(tab,width)
     page.set_viewport_size(dict(width=390,height=840))
-    page.select_option("#case","F011")
-    page.select_option("#fault","outage")
-    page.click("#inject")
-    assert "Deferred" in page.inner_text("#comparison")
+    page.goto(base+"?fault=hallucination&case=F001#trace")
+    page.wait_for_selector("#decision")
+    page.click("[data-trace=guarded]")
+    assert "consent_contact" in page.inner_text("#detail")
     assert all(method=="GET" and urlsplit(url).netloc==urlsplit(base).netloc for method,url in requests)
     assert not errors,errors
-    print("Passed browser benchmark, matrix, keyboard, traces, consent, exports, model study, costs, mobile and origin checks.")
+    print("Verified custom plans, model replay, trace export, all 1,200 runs, API cases, deep links and responsive layouts.")
+
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()

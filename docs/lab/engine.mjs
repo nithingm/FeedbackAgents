@@ -91,7 +91,15 @@ function providerFailure(code, duration, detail) {
   return { code, body: null, trace: { status: 'error', duration, detail } };
 }
 
-function requestPlan(fault, attempt, evidence, correction) {
+function requestPlan(fault, attempt, evidence, correction, override) {
+  // An edited or recorded first proposal travels through the same parser,
+  // reviewer and dispatcher. A persistent fault also corrupts retries.
+  if (override && (attempt === 1 || override.repeat)) {
+    return {
+      code: null, body: JSON.stringify(override.plan),
+      trace: { status: 'ok', duration: 54, detail: 'Received the selected tool proposal.' },
+    };
+  }
   if (fault === 'outage') return providerFailure('provider_unavailable', 75, 'Planner provider is unavailable.');
   if (attempt === 1 && fault === 'timeout') return providerFailure('provider_timeout', 100, 'Planner reached its request deadline.');
   if (attempt === 1 && fault === 'rate_limit') return providerFailure('provider_rate_limit', 15, 'Planner was rate limited.');
@@ -126,6 +134,11 @@ function parsePlan(body) {
     // A malformed or incomplete provider body cannot be used.
   }
   return null;
+}
+
+export function firstProposal(input) {
+  const response = requestPlan(input.fault, 1, input.coverage, null, input.override);
+  return response.body && parsePlan(response.body);
 }
 
 function hasExactArgs(actual, expected) {
@@ -242,7 +255,7 @@ export function run(input, mode) {
   const maxAttempts = mode === 'baseline' ? 1 : MAX_PLAN_ATTEMPTS;
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
     const request = { operation: 'plan', message: input.message, coverage: evidence, correction };
-    const response = requestPlan(input.fault, attempt, evidence, correction);
+    const response = requestPlan(input.fault, attempt, evidence, correction, input.override);
     trace.call('planner', request, response.body, response.trace);
     const plan = response.body === null ? null : parsePlan(response.body);
 
