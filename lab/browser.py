@@ -49,6 +49,8 @@ def check(browser,base,preview=False):
     assert any(s["name"]=="tool.deduplicated" for s in spans)
     page.goto(base+"?fault=hallucination&case=F001#trace")
     page.locator("#trace-note").filter(has_text="invented consent").wait_for()
+    assert "Denied" in page.inner_text("#decision")
+    assert "1 calls" not in page.inner_text("#comparison")
     page.click("[data-mode=baseline]")
     assert "Ticket + Email" in page.inner_text("#decision")
     page.click("[data-mode=guarded]")

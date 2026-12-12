@@ -13,7 +13,13 @@ const paths={
 }
 const icon=name=>'<svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[name]+'"/></svg>'
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
-const word=s=>s.replaceAll('_',' ').replace(/^./,c=>c.toUpperCase())
+const word=s=>({email_followup:'Email follow-up',callback_15min:'15-minute callback',tool_sink:'Test tools'})[s]||
+  s.replaceAll('_',' ').replace(/^./,c=>c.toUpperCase())
+function detail(event){
+  if(event.name==='tool.executed')return event.detail.includes('create_ticket')?'Recorded a simulated ticket.':'Recorded a simulated email.'
+  if(event.name==='plan.ready'&&mode==='guarded')return 'Sent the approved actions to the test tools.'
+  return event.detail.replace('Proposed consent_contact','Proposed contact permission').replace('Proposed impact_level','Proposed impact level')
+}
 const format=a=>a.map(s=>({create_ticket:'Ticket',email_summary:'Email'})[s]).join(' + ')||'No action'
 const ratio=r=>+(100*r.pass/r.n).toFixed(1)+'%'
 const title=m=>m==='guarded'?'Guarded':'Baseline'
@@ -124,10 +130,11 @@ function refresh(){
 function trace(){
   const run=pair[mode],c=pair.input.coverage
   $('comparison').innerHTML=modes.map(m=>'<button data-mode="'+m+'" aria-pressed="'+(m===mode)+'">'+
-    '<strong>'+title(m)+'</strong><b class="'+pair[m].outcome+'">'+describe(pair[m])+'</b><span>'+pair[m].elapsedMs+' ms · '+pair[m].calls+' calls</span></button>').join('')
+    '<strong>'+title(m)+'</strong><b class="'+pair[m].outcome+'">'+describe(pair[m])+'</b><span>'+pair[m].elapsedMs+' ms · '+pair[m].calls+(pair[m].calls===1?' call':' calls')+'</span></button>').join('')
   const expected=pair.input.fault==='conflict'?'Review':format(pair.expected)
-  $('decision').innerHTML='<span>Preference <b>'+word(c.resolution_pref)+'</b></span><span>Expected <b>'+expected+'</b></span><span>Executed <b>'+format(run.actions)+'</b></span><span>Tokens <b>'+run.inputTokens+' in / '+run.outputTokens+' out</b></span>'
-  $('events').innerHTML=run.events.map(e=>'<div class="event '+e.status+'"><div><i></i>'+word(e.agent)+'</div><div>'+e.detail+'</div><div class="track"><i style="left:'+100*e.startMs/run.elapsedMs+'%;width:'+100*e.durationMs/run.elapsedMs+'%"></i></div><code>'+e.durationMs+' ms</code></div>').join('')
+  const consent=pair.input.fault==='conflict'?'Conflicting':c.consent_contact?'Given':'Denied'
+  $('decision').innerHTML='<span>Preference <b>'+word(c.resolution_pref)+'</b></span><span>Consent <b>'+consent+'</b></span><span>Expected <b>'+expected+'</b></span><span>Executed <b>'+format(run.actions)+'</b></span><span>Tokens <b>'+run.inputTokens+' in / '+run.outputTokens+' out</b></span>'
+  $('events').innerHTML=run.events.map(e=>'<div class="event '+e.status+'"><div><i></i>'+word(e.agent)+'</div><div>'+detail(e)+'</div><div class="track"><i style="left:'+100*e.startMs/run.elapsedMs+'%;width:'+100*e.durationMs/run.elapsedMs+'%"></i></div><code>'+e.durationMs+' ms</code></div>').join('')
 }
 function study(data){
   $('scores').innerHTML=[['Model proposals',data.model],['Python action policy',data.service]].map(([label,n])=>
