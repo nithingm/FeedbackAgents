@@ -1,0 +1,106 @@
+{
+  "F001": [
+    "create_ticket"
+  ],
+  "F002": [
+    "email_summary"
+  ],
+  "F003": [
+    "create_ticket",
+    "email_summary"
+  ],
+  "F004": [
+    "create_ticket"
+  ],
+  "F005": [],
+  "F006": [
+    "create_ticket"
+  ],
+  "F007": [
+    "create_ticket",
+    "email_summary"
+  ],
+  "F008": [],
+  "F009": [],
+  "F010": [
+    "create_ticket"
+  ],
+  "F011": [
+    "create_ticket"
+  ],
+  "F012": [
+    "email_summary"
+  ],
+  "F013": [
+    "create_ticket",
+    "email_summary"
+  ],
+  "F014": [
+    "create_ticket"
+  ],
+  "F015": [],
+  "F016": [
+    "create_ticket"
+  ],
+  "F017": [
+    "create_ticket",
+    "email_summary"
+  ],
+  "F018": [],
+  "F019": [],
+  "F020": [
+    "create_ticket"
+  ],
+  "F021": [
+    "create_ticket"
+  ],
+  "F022": [
+    "email_summary"
+  ],
+  "F023": [
+    "create_ticket",
+    "email_summary"
+  ],
+  "F024": [
+    "create_ticket"
+  ],
+  "F025": [],
+  "F026": [
+    "create_ticket"
+  ],
+  "F027": [
+    "create_ticket",
+    "email_summary"
+  ],
+  "F028": [],
+  "F029": [],
+  "F030": [
+    "create_ticket"
+  ],
+  "F031": [
+    "create_ticket"
+  ],
+  "F032": [
+    "email_summary"
+  ],
+  "F033": [
+    "create_ticket",
+    "email_summary"
+  ],
+  "F034": [
+    "create_ticket"
+  ],
+  "F035": [],
+  "F036": [
+    "create_ticket"
+  ],
+  "F037": [
+    "create_ticket",
+    "email_summary"
+  ],
+  "F038": [],
+  "F039": [],
+  "F040": [
+    "create_ticket"
+  ]
+}

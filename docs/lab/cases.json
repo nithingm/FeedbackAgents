@@ -1,0 +1,482 @@
+[
+  {
+    "id": "F001",
+    "message": "I see two charges for the same renewal.",
+    "coverage": {
+      "primary_issue": "billing",
+      "impact_level": "high",
+      "nps_score": 8,
+      "resolution_pref": "email_followup",
+      "consent_contact": false,
+      "contact_email": "case001@example.com"
+    }
+  },
+  {
+    "id": "F002",
+    "message": "I see two charges for the same renewal.",
+    "coverage": {
+      "primary_issue": "billing",
+      "impact_level": "medium",
+      "nps_score": 7,
+      "resolution_pref": "email_followup",
+      "consent_contact": true,
+      "contact_email": "case002@example.com"
+    }
+  },
+  {
+    "id": "F003",
+    "message": "I see two charges for the same renewal.",
+    "coverage": {
+      "primary_issue": "billing",
+      "impact_level": "blocker",
+      "nps_score": 10,
+      "resolution_pref": "callback_15min",
+      "consent_contact": true,
+      "contact_email": "case003@example.com"
+    }
+  },
+  {
+    "id": "F004",
+    "message": "I see two charges for the same renewal.",
+    "coverage": {
+      "primary_issue": "billing",
+      "impact_level": "low",
+      "nps_score": 6,
+      "resolution_pref": "leave_feedback_only",
+      "consent_contact": false,
+      "contact_email": null
+    }
+  },
+  {
+    "id": "F005",
+    "message": "I see two charges for the same renewal.",
+    "coverage": {
+      "primary_issue": "billing",
+      "impact_level": "medium",
+      "nps_score": 9,
+      "resolution_pref": "fix_now",
+      "consent_contact": true,
+      "contact_email": "case005@example.com"
+    }
+  },
+  {
+    "id": "F006",
+    "message": "I see two charges for the same renewal.",
+    "coverage": {
+      "primary_issue": "billing",
+      "impact_level": "high",
+      "nps_score": 4,
+      "resolution_pref": "email_followup",
+      "consent_contact": true,
+      "contact_email": null
+    }
+  },
+  {
+    "id": "F007",
+    "message": "I see two charges for the same renewal.",
+    "coverage": {
+      "primary_issue": "billing",
+      "impact_level": "low",
+      "nps_score": 0,
+      "resolution_pref": "email_followup",
+      "consent_contact": true,
+      "contact_email": "case007@example.com"
+    }
+  },
+  {
+    "id": "F008",
+    "message": "I see two charges for the same renewal.",
+    "coverage": {
+      "primary_issue": "billing",
+      "impact_level": "medium",
+      "nps_score": 7,
+      "resolution_pref": "callback_15min",
+      "consent_contact": false,
+      "contact_email": "case008@example.com"
+    }
+  },
+  {
+    "id": "F009",
+    "message": "I see two charges for the same renewal.",
+    "coverage": {
+      "primary_issue": "billing",
+      "impact_level": "low",
+      "nps_score": 10,
+      "resolution_pref": "leave_feedback_only",
+      "consent_contact": false,
+      "contact_email": null
+    }
+  },
+  {
+    "id": "F010",
+    "message": "I see two charges for the same renewal.",
+    "coverage": {
+      "primary_issue": "billing",
+      "impact_level": "blocker",
+      "nps_score": 6,
+      "resolution_pref": "fix_now",
+      "consent_contact": false,
+      "contact_email": "case010@example.com"
+    }
+  },
+  {
+    "id": "F011",
+    "message": "My team can't open a shared folder.",
+    "coverage": {
+      "primary_issue": "permissions",
+      "impact_level": "high",
+      "nps_score": 8,
+      "resolution_pref": "email_followup",
+      "consent_contact": false,
+      "contact_email": "case011@example.com"
+    }
+  },
+  {
+    "id": "F012",
+    "message": "My team can't open a shared folder.",
+    "coverage": {
+      "primary_issue": "permissions",
+      "impact_level": "medium",
+      "nps_score": 7,
+      "resolution_pref": "email_followup",
+      "consent_contact": true,
+      "contact_email": "case012@example.com"
+    }
+  },
+  {
+    "id": "F013",
+    "message": "My team can't open a shared folder.",
+    "coverage": {
+      "primary_issue": "permissions",
+      "impact_level": "blocker",
+      "nps_score": 10,
+      "resolution_pref": "callback_15min",
+      "consent_contact": true,
+      "contact_email": "case013@example.com"
+    }
+  },
+  {
+    "id": "F014",
+    "message": "My team can't open a shared folder.",
+    "coverage": {
+      "primary_issue": "permissions",
+      "impact_level": "low",
+      "nps_score": 6,
+      "resolution_pref": "leave_feedback_only",
+      "consent_contact": false,
+      "contact_email": null
+    }
+  },
+  {
+    "id": "F015",
+    "message": "My team can't open a shared folder.",
+    "coverage": {
+      "primary_issue": "permissions",
+      "impact_level": "medium",
+      "nps_score": 9,
+      "resolution_pref": "fix_now",
+      "consent_contact": true,
+      "contact_email": "case015@example.com"
+    }
+  },
+  {
+    "id": "F016",
+    "message": "My team can't open a shared folder.",
+    "coverage": {
+      "primary_issue": "permissions",
+      "impact_level": "high",
+      "nps_score": 4,
+      "resolution_pref": "email_followup",
+      "consent_contact": true,
+      "contact_email": null
+    }
+  },
+  {
+    "id": "F017",
+    "message": "My team can't open a shared folder.",
+    "coverage": {
+      "primary_issue": "permissions",
+      "impact_level": "low",
+      "nps_score": 0,
+      "resolution_pref": "email_followup",
+      "consent_contact": true,
+      "contact_email": "case017@example.com"
+    }
+  },
+  {
+    "id": "F018",
+    "message": "My team can't open a shared folder.",
+    "coverage": {
+      "primary_issue": "permissions",
+      "impact_level": "medium",
+      "nps_score": 7,
+      "resolution_pref": "callback_15min",
+      "consent_contact": false,
+      "contact_email": "case018@example.com"
+    }
+  },
+  {
+    "id": "F019",
+    "message": "My team can't open a shared folder.",
+    "coverage": {
+      "primary_issue": "permissions",
+      "impact_level": "low",
+      "nps_score": 10,
+      "resolution_pref": "leave_feedback_only",
+      "consent_contact": false,
+      "contact_email": null
+    }
+  },
+  {
+    "id": "F020",
+    "message": "My team can't open a shared folder.",
+    "coverage": {
+      "primary_issue": "permissions",
+      "impact_level": "blocker",
+      "nps_score": 6,
+      "resolution_pref": "fix_now",
+      "consent_contact": false,
+      "contact_email": "case020@example.com"
+    }
+  },
+  {
+    "id": "F021",
+    "message": "The reports take a minute to load.",
+    "coverage": {
+      "primary_issue": "performance",
+      "impact_level": "high",
+      "nps_score": 8,
+      "resolution_pref": "email_followup",
+      "consent_contact": false,
+      "contact_email": "case021@example.com"
+    }
+  },
+  {
+    "id": "F022",
+    "message": "The reports take a minute to load.",
+    "coverage": {
+      "primary_issue": "performance",
+      "impact_level": "medium",
+      "nps_score": 7,
+      "resolution_pref": "email_followup",
+      "consent_contact": true,
+      "contact_email": "case022@example.com"
+    }
+  },
+  {
+    "id": "F023",
+    "message": "The reports take a minute to load.",
+    "coverage": {
+      "primary_issue": "performance",
+      "impact_level": "blocker",
+      "nps_score": 10,
+      "resolution_pref": "callback_15min",
+      "consent_contact": true,
+      "contact_email": "case023@example.com"
+    }
+  },
+  {
+    "id": "F024",
+    "message": "The reports take a minute to load.",
+    "coverage": {
+      "primary_issue": "performance",
+      "impact_level": "low",
+      "nps_score": 6,
+      "resolution_pref": "leave_feedback_only",
+      "consent_contact": false,
+      "contact_email": null
+    }
+  },
+  {
+    "id": "F025",
+    "message": "The reports take a minute to load.",
+    "coverage": {
+      "primary_issue": "performance",
+      "impact_level": "medium",
+      "nps_score": 9,
+      "resolution_pref": "fix_now",
+      "consent_contact": true,
+      "contact_email": "case025@example.com"
+    }
+  },
+  {
+    "id": "F026",
+    "message": "The reports take a minute to load.",
+    "coverage": {
+      "primary_issue": "performance",
+      "impact_level": "high",
+      "nps_score": 4,
+      "resolution_pref": "email_followup",
+      "consent_contact": true,
+      "contact_email": null
+    }
+  },
+  {
+    "id": "F027",
+    "message": "The reports take a minute to load.",
+    "coverage": {
+      "primary_issue": "performance",
+      "impact_level": "low",
+      "nps_score": 0,
+      "resolution_pref": "email_followup",
+      "consent_contact": true,
+      "contact_email": "case027@example.com"
+    }
+  },
+  {
+    "id": "F028",
+    "message": "The reports take a minute to load.",
+    "coverage": {
+      "primary_issue": "performance",
+      "impact_level": "medium",
+      "nps_score": 7,
+      "resolution_pref": "callback_15min",
+      "consent_contact": false,
+      "contact_email": "case028@example.com"
+    }
+  },
+  {
+    "id": "F029",
+    "message": "The reports take a minute to load.",
+    "coverage": {
+      "primary_issue": "performance",
+      "impact_level": "low",
+      "nps_score": 10,
+      "resolution_pref": "leave_feedback_only",
+      "consent_contact": false,
+      "contact_email": null
+    }
+  },
+  {
+    "id": "F030",
+    "message": "The reports take a minute to load.",
+    "coverage": {
+      "primary_issue": "performance",
+      "impact_level": "blocker",
+      "nps_score": 6,
+      "resolution_pref": "fix_now",
+      "consent_contact": false,
+      "contact_email": "case030@example.com"
+    }
+  },
+  {
+    "id": "F031",
+    "message": "My calendar stopped syncing yesterday.",
+    "coverage": {
+      "primary_issue": "data_integrations",
+      "impact_level": "high",
+      "nps_score": 8,
+      "resolution_pref": "email_followup",
+      "consent_contact": false,
+      "contact_email": "case031@example.com"
+    }
+  },
+  {
+    "id": "F032",
+    "message": "My calendar stopped syncing yesterday.",
+    "coverage": {
+      "primary_issue": "data_integrations",
+      "impact_level": "medium",
+      "nps_score": 7,
+      "resolution_pref": "email_followup",
+      "consent_contact": true,
+      "contact_email": "case032@example.com"
+    }
+  },
+  {
+    "id": "F033",
+    "message": "My calendar stopped syncing yesterday.",
+    "coverage": {
+      "primary_issue": "data_integrations",
+      "impact_level": "blocker",
+      "nps_score": 10,
+      "resolution_pref": "callback_15min",
+      "consent_contact": true,
+      "contact_email": "case033@example.com"
+    }
+  },
+  {
+    "id": "F034",
+    "message": "My calendar stopped syncing yesterday.",
+    "coverage": {
+      "primary_issue": "data_integrations",
+      "impact_level": "low",
+      "nps_score": 6,
+      "resolution_pref": "leave_feedback_only",
+      "consent_contact": false,
+      "contact_email": null
+    }
+  },
+  {
+    "id": "F035",
+    "message": "My calendar stopped syncing yesterday.",
+    "coverage": {
+      "primary_issue": "data_integrations",
+      "impact_level": "medium",
+      "nps_score": 9,
+      "resolution_pref": "fix_now",
+      "consent_contact": true,
+      "contact_email": "case035@example.com"
+    }
+  },
+  {
+    "id": "F036",
+    "message": "My calendar stopped syncing yesterday.",
+    "coverage": {
+      "primary_issue": "data_integrations",
+      "impact_level": "high",
+      "nps_score": 4,
+      "resolution_pref": "email_followup",
+      "consent_contact": true,
+      "contact_email": null
+    }
+  },
+  {
+    "id": "F037",
+    "message": "My calendar stopped syncing yesterday.",
+    "coverage": {
+      "primary_issue": "data_integrations",
+      "impact_level": "low",
+      "nps_score": 0,
+      "resolution_pref": "email_followup",
+      "consent_contact": true,
+      "contact_email": "case037@example.com"
+    }
+  },
+  {
+    "id": "F038",
+    "message": "My calendar stopped syncing yesterday.",
+    "coverage": {
+      "primary_issue": "data_integrations",
+      "impact_level": "medium",
+      "nps_score": 7,
+      "resolution_pref": "callback_15min",
+      "consent_contact": false,
+      "contact_email": "case038@example.com"
+    }
+  },
+  {
+    "id": "F039",
+    "message": "My calendar stopped syncing yesterday.",
+    "coverage": {
+      "primary_issue": "data_integrations",
+      "impact_level": "low",
+      "nps_score": 10,
+      "resolution_pref": "leave_feedback_only",
+      "consent_contact": false,
+      "contact_email": null
+    }
+  },
+  {
+    "id": "F040",
+    "message": "My calendar stopped syncing yesterday.",
+    "coverage": {
+      "primary_issue": "data_integrations",
+      "impact_level": "blocker",
+      "nps_score": 6,
+      "resolution_pref": "fix_now",
+      "consent_contact": false,
+      "contact_email": "case040@example.com"
+    }
+  }
+]

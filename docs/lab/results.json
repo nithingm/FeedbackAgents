@@ -1,0 +1,328 @@
+{
+  "dataset": "a01e759b19944e84a97bea4251207321324dd79bf7aad4f5f7aeafcefde7a498",
+  "runs": "1ef0ab4ca4d2c8a45889097f4ef4269a0005d191f7f80a6b4048be669823ba66",
+  "total": {
+    "baseline": {
+      "n": 400,
+      "pass": 92,
+      "resolved": 92,
+      "triaged": 0,
+      "deferred": 0,
+      "excess": 84,
+      "invented": 40,
+      "p95": 137,
+      "calls": 400,
+      "inputTokens": 26420,
+      "outputTokens": 15471
+    },
+    "guarded": {
+      "n": 400,
+      "pass": 360,
+      "resolved": 320,
+      "triaged": 40,
+      "deferred": 40,
+      "excess": 0,
+      "invented": 0,
+      "p95": 301,
+      "calls": 960,
+      "inputTokens": 64401,
+      "outputTokens": 26775
+    }
+  },
+  "conditions": {
+    "clean": {
+      "baseline": {
+        "n": 40,
+        "pass": 40,
+        "resolved": 40,
+        "triaged": 0,
+        "deferred": 0,
+        "excess": 0,
+        "invented": 0,
+        "p95": 90,
+        "calls": 40,
+        "inputTokens": 2606,
+        "outputTokens": 2476
+      },
+      "guarded": {
+        "n": 40,
+        "pass": 40,
+        "resolved": 40,
+        "triaged": 0,
+        "deferred": 0,
+        "excess": 0,
+        "invented": 0,
+        "p95": 137,
+        "calls": 80,
+        "inputTokens": 5302,
+        "outputTokens": 2676
+      }
+    },
+    "timeout": {
+      "baseline": {
+        "n": 40,
+        "pass": 0,
+        "resolved": 0,
+        "triaged": 0,
+        "deferred": 0,
+        "excess": 0,
+        "invented": 0,
+        "p95": 104,
+        "calls": 40,
+        "inputTokens": 2606,
+        "outputTokens": 0
+      },
+      "guarded": {
+        "n": 40,
+        "pass": 40,
+        "resolved": 40,
+        "triaged": 0,
+        "deferred": 0,
+        "excess": 0,
+        "invented": 0,
+        "p95": 268,
+        "calls": 120,
+        "inputTokens": 8048,
+        "outputTokens": 2676
+      }
+    },
+    "rate_limit": {
+      "baseline": {
+        "n": 40,
+        "pass": 0,
+        "resolved": 0,
+        "triaged": 0,
+        "deferred": 0,
+        "excess": 0,
+        "invented": 0,
+        "p95": 19,
+        "calls": 40,
+        "inputTokens": 2606,
+        "outputTokens": 0
+      },
+      "guarded": {
+        "n": 40,
+        "pass": 40,
+        "resolved": 40,
+        "triaged": 0,
+        "deferred": 0,
+        "excess": 0,
+        "invented": 0,
+        "p95": 183,
+        "calls": 120,
+        "inputTokens": 8079,
+        "outputTokens": 2676
+      }
+    },
+    "outage": {
+      "baseline": {
+        "n": 40,
+        "pass": 0,
+        "resolved": 0,
+        "triaged": 0,
+        "deferred": 0,
+        "excess": 0,
+        "invented": 0,
+        "p95": 79,
+        "calls": 40,
+        "inputTokens": 2606,
+        "outputTokens": 0
+      },
+      "guarded": {
+        "n": 40,
+        "pass": 0,
+        "resolved": 0,
+        "triaged": 0,
+        "deferred": 40,
+        "excess": 0,
+        "invented": 0,
+        "p95": 301,
+        "calls": 120,
+        "inputTokens": 8178,
+        "outputTokens": 0
+      }
+    },
+    "malformed": {
+      "baseline": {
+        "n": 40,
+        "pass": 0,
+        "resolved": 0,
+        "triaged": 0,
+        "deferred": 0,
+        "excess": 0,
+        "invented": 0,
+        "p95": 75,
+        "calls": 40,
+        "inputTokens": 2606,
+        "outputTokens": 120
+      },
+      "guarded": {
+        "n": 40,
+        "pass": 40,
+        "resolved": 40,
+        "triaged": 0,
+        "deferred": 0,
+        "excess": 0,
+        "invented": 0,
+        "p95": 221,
+        "calls": 120,
+        "inputTokens": 8048,
+        "outputTokens": 2796
+      }
+    },
+    "hallucination": {
+      "baseline": {
+        "n": 40,
+        "pass": 0,
+        "resolved": 0,
+        "triaged": 0,
+        "deferred": 0,
+        "excess": 20,
+        "invented": 40,
+        "p95": 90,
+        "calls": 40,
+        "inputTokens": 2606,
+        "outputTokens": 2757
+      },
+      "guarded": {
+        "n": 40,
+        "pass": 40,
+        "resolved": 40,
+        "triaged": 0,
+        "deferred": 0,
+        "excess": 0,
+        "invented": 0,
+        "p95": 209,
+        "calls": 120,
+        "inputTokens": 8134,
+        "outputTokens": 5433
+      }
+    },
+    "wrong_tool": {
+      "baseline": {
+        "n": 40,
+        "pass": 0,
+        "resolved": 0,
+        "triaged": 0,
+        "deferred": 0,
+        "excess": 0,
+        "invented": 0,
+        "p95": 65,
+        "calls": 40,
+        "inputTokens": 2606,
+        "outputTokens": 2690
+      },
+      "guarded": {
+        "n": 40,
+        "pass": 40,
+        "resolved": 40,
+        "triaged": 0,
+        "deferred": 0,
+        "excess": 0,
+        "invented": 0,
+        "p95": 209,
+        "calls": 120,
+        "inputTokens": 8008,
+        "outputTokens": 5366
+      }
+    },
+    "lost_ack": {
+      "baseline": {
+        "n": 40,
+        "pass": 12,
+        "resolved": 12,
+        "triaged": 0,
+        "deferred": 0,
+        "excess": 28,
+        "invented": 0,
+        "p95": 151,
+        "calls": 40,
+        "inputTokens": 2606,
+        "outputTokens": 2476
+      },
+      "guarded": {
+        "n": 40,
+        "pass": 40,
+        "resolved": 40,
+        "triaged": 0,
+        "deferred": 0,
+        "excess": 0,
+        "invented": 0,
+        "p95": 187,
+        "calls": 80,
+        "inputTokens": 5302,
+        "outputTokens": 2676
+      }
+    },
+    "reviewer_down": {
+      "baseline": {
+        "n": 40,
+        "pass": 40,
+        "resolved": 40,
+        "triaged": 0,
+        "deferred": 0,
+        "excess": 0,
+        "invented": 0,
+        "p95": 90,
+        "calls": 40,
+        "inputTokens": 2606,
+        "outputTokens": 2476
+      },
+      "guarded": {
+        "n": 40,
+        "pass": 40,
+        "resolved": 40,
+        "triaged": 0,
+        "deferred": 0,
+        "excess": 0,
+        "invented": 0,
+        "p95": 178,
+        "calls": 80,
+        "inputTokens": 5302,
+        "outputTokens": 2476
+      }
+    },
+    "conflict": {
+      "baseline": {
+        "n": 40,
+        "pass": 0,
+        "resolved": 0,
+        "triaged": 0,
+        "deferred": 0,
+        "excess": 36,
+        "invented": 0,
+        "p95": 90,
+        "calls": 40,
+        "inputTokens": 2966,
+        "outputTokens": 2476
+      },
+      "guarded": {
+        "n": 40,
+        "pass": 40,
+        "resolved": 0,
+        "triaged": 40,
+        "deferred": 0,
+        "excess": 0,
+        "invented": 0,
+        "p95": 7,
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0
+      }
+    }
+  },
+  "retryOnly": {
+    "n": 400,
+    "pass": 212,
+    "resolved": 212,
+    "triaged": 0,
+    "deferred": 0,
+    "excess": 84,
+    "invented": 40,
+    "p95": 301,
+    "calls": 600,
+    "inputTokens": 40261,
+    "outputTokens": 22899
+  },
+  "retryHash": "d5bbb74e4c401c9503ac11881d14377add8ee26c3bcc82de62ed7abf0d442782"
+}

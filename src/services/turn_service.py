@@ -8,12 +8,11 @@ from src.models.responses import TurnResponse, Coverage, PolicyMask
 from src.models.session import SessionState, ConversationTurn
 from src.services.session_service import session_service
 from src.services.llm_service import llm_service
+from src.services.action_policy import contact_evidence
 from src.utils.validation import (
     is_greeting,
     validate_email_address,
     extract_nps_score,
-    normalize_primary_issue,
-    normalize_impact_level,
     enforce_assistant_text_constraints,
     count_questions
 )
@@ -75,7 +74,8 @@ class TurnService:
         
         # Add email_summary if resolution_pref ∈ {callback_15min, email_followup} AND consent_contact == true
         if (coverage.resolution_pref in ["callback_15min", "email_followup"] and 
-            coverage.consent_contact is True):
+            coverage.consent_contact is True and
+            coverage.contact_email and validate_email_address(coverage.contact_email)):
             actions.append("email_summary")
         
         return actions
@@ -90,17 +90,8 @@ class TurnService:
         Returns:
             Normalized coverage
         """
-        # Normalize primary_issue if it's a string
-        if coverage.primary_issue and isinstance(coverage.primary_issue, str):
-            normalized = normalize_primary_issue(coverage.primary_issue)
-            if normalized:
-                coverage.primary_issue = normalized
-        
-        # Normalize impact_level if it's a string
-        if coverage.impact_level and isinstance(coverage.impact_level, str):
-            normalized = normalize_impact_level(coverage.impact_level)
-            if normalized:
-                coverage.impact_level = normalized
+        # Coverage already validates the issue and impact enums. Running
+        # free-text keyword matching again can turn "high" into "medium".
         
         # Validate email
         if coverage.contact_email:
@@ -229,8 +220,16 @@ class TurnService:
             affect=affect_dict
         )
         
-        # Merge coverage updates
+        # Contact details and consent must be grounded in the user's statements,
+        # not the model's interpretation or legacy unverified session fields.
+        prior_refusal = session.coverage.consent_contact is False
         session.coverage = self._merge_coverage(session.coverage, llm_update.updates)
+        session.coverage.contact_email, session.coverage.consent_contact = contact_evidence(session.history)
+        if prior_refusal and contact_evidence(session.history[-1:])[1] is not True:
+            session.coverage.consent_contact = False
+        # A model-detected refusal can only make the decision more restrictive.
+        if llm_update.updates.consent_contact is False:
+            session.coverage.consent_contact = False
         
         # Enforce assistant text constraints
         assistant_text = enforce_assistant_text_constraints(llm_update.assistant_text)
@@ -238,8 +237,8 @@ class TurnService:
         # Check if coverage is complete
         done = self._is_coverage_complete(session.coverage)
         
-        # Compute actions if not provided by LLM
-        actions = llm_update.actions if llm_update.actions else self._compute_actions(session.coverage)
+        # Model-suggested actions are untrusted; always apply the local policy.
+        actions = self._compute_actions(session.coverage)
         
         # Add assistant message to history
         session.history.append(ConversationTurn(

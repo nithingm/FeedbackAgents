@@ -1,18 +1,47 @@
-# Turn Engine
+# FeedbackAgents · Agent reliability lab
 
-**Stateless HTTP API for ACME's Dynamic Feedback Assistant**
+**[Open the live lab](https://nithingm.github.io/FeedbackAgents/)** · [Invented consent](https://nithingm.github.io/FeedbackAgents/?fault=hallucination&case=F001#trace) · [Duplicate ticket](https://nithingm.github.io/FeedbackAgents/?fault=lost_ack&case=F001#trace) · [Model study](https://nithingm.github.io/FeedbackAgents/#study)
 
-Turn Engine is a production-ready conversational AI service that manages feedback collection through empathetic, structured conversations. It uses OpenAI's GPT-4o-mini to guide users through a complete feedback journey, tracking coverage of required fields and determining when to stop.
+A customer reports a double charge and declines contact. A planner invents consent and proposes a ticket and an email. Open **Invented consent** above and switch between **Baseline** and **Guarded**. The guarded workflow blocks the email, requests a corrected plan and keeps the ticket.
 
-## Features
+![Interactive fault matrix showing the baseline and guarded workflows](docs/lab/preview.png)
 
-- ✅ **Stateless Architecture**: All state stored in Redis with TTL management
-- ✅ **Production-Ready**: Strict JSON contracts, validated inputs/outputs, comprehensive error handling
-- ✅ **Observable**: Structured JSON logging with session tracking and metrics
-- ✅ **Secure**: API key authentication on all endpoints
-- ✅ **Reliable**: LLM retry logic, timeouts, and circuit breaker patterns
-- ✅ **Idempotent**: Safe to retry any turn
-- ✅ **Docker-Ready**: Complete containerization with health checks
+## What retries missed
+
+| Simulated workflow | Passing tasks | Extra actions | Model calls | Virtual p95 |
+| --- | ---: | ---: | ---: | ---: |
+| Single pass | 92/400 (23%) | 84 | 400 | 137 ms |
+| Retry only | 212/400 (53%) | 84 | 600 | 301 ms |
+| Guarded | 360/400 (90%) | 0 | 960 | 301 ms |
+
+Retries recovered 120 tasks but left every extra action in place. Checking customer evidence, reviewing tools and deduplicating retries recovered another 148. The guarded workflow completed 320 tasks and correctly held 40 conflicting requests. All 40 sustained outages remained unresolved and counted as failures.
+
+The browser runs a **deterministic fault simulation** with scripted agents and synthetic tools. Each workflow sees 40 cases under ten conditions. Faults are intentionally frequent. These rates and virtual timings describe the test design. They do not predict live service performance. Select any matrix cell to inspect its trace or export OpenTelemetry JSON. No email, tickets or external model calls leave the browser.
+
+## Recorded model experiment
+
+In a separate CPU run, [FLAN-T5-small](docs/lab/proposals.json) chose the exact action set in **16/40** cases. Replaying its proposals through the [Python service](src/services/turn_service.py) yielded **40/40** matching recommendations. The service recomputes actions using supplied structured facts and contact evidence from synthetic user statements. The result depends on those inputs. The [replay](docs/lab/replay.json) is a regression check for the policy, with no live provider or Redis dependency.
+
+[Evaluation protocol](lab/README.md) · [Fault results](docs/lab/results.json) · [Action policy limitations](docs/lab/service.md) · [Verification and deployment](https://github.com/nithingm/FeedbackAgents/actions/workflows/reliability.yml)
+
+## Reproduce the results
+
+For the dashboard alone, run `python -m http.server 8080 --bind 127.0.0.1 --directory docs` and open http://127.0.0.1:8080/. The following checks use Node 24 and a clean Python 3.11 virtual environment.
+
+```sh
+node --test lab_tests/*.test.mjs
+node lab/bench.mjs
+python -m pip install -r requirements.txt
+python -m pytest -p lab.offline
+python -m lab.replay
+python -m pip install playwright==1.64.1
+python -m playwright install chromium
+python lab/browser.py
+```
+
+## Turn Engine API
+
+The original FastAPI service collects feedback using Redis and a model provider. The API now computes actions locally and checks address and consent evidence before recommending email. The browser's fault injector, reviewer fallback and synthetic receipt store are separate experiments. Running the service below requires credentials and Redis.
 
 ## Architecture
 
@@ -41,8 +70,8 @@ Turn Engine is a production-ready conversational AI service that manages feedbac
 
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
-   cd FeedbackInsights
+   git clone https://github.com/nithingm/FeedbackAgents.git
+   cd FeedbackAgents
    ```
 
 2. **Create environment file**
@@ -175,7 +204,7 @@ The system tracks 10 required fields to determine session completion:
 ### Action Rules
 
 - **create_ticket**: Triggered when `impact_level ∈ {blocker, high}` OR `nps_score ≤ 6`
-- **email_summary**: Triggered when `resolution_pref ∈ {callback_15min, email_followup}` AND `consent_contact == true`
+- **email_summary** requires a callback or email preference, a validated address from the user and affirmative contact evidence. The model cannot supply consent on its own.
 
 ## Configuration
 

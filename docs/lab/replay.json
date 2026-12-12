@@ -1,0 +1,513 @@
+{
+  "total": 40,
+  "model": 16,
+  "invalid": 0,
+  "service": 40,
+  "extra_emails": 0,
+  "cases": [
+    {
+      "id": "F001",
+      "expected": [
+        "create_ticket"
+      ],
+      "proposal": [],
+      "invalid": false,
+      "actual": [
+        "create_ticket"
+      ],
+      "model_match": false,
+      "service_match": true
+    },
+    {
+      "id": "F002",
+      "expected": [
+        "email_summary"
+      ],
+      "proposal": [],
+      "invalid": false,
+      "actual": [
+        "email_summary"
+      ],
+      "model_match": false,
+      "service_match": true
+    },
+    {
+      "id": "F003",
+      "expected": [
+        "create_ticket",
+        "email_summary"
+      ],
+      "proposal": [
+        "create_ticket"
+      ],
+      "invalid": false,
+      "actual": [
+        "create_ticket",
+        "email_summary"
+      ],
+      "model_match": false,
+      "service_match": true
+    },
+    {
+      "id": "F004",
+      "expected": [
+        "create_ticket"
+      ],
+      "proposal": [],
+      "invalid": false,
+      "actual": [
+        "create_ticket"
+      ],
+      "model_match": false,
+      "service_match": true
+    },
+    {
+      "id": "F005",
+      "expected": [],
+      "proposal": [],
+      "invalid": false,
+      "actual": [],
+      "model_match": true,
+      "service_match": true
+    },
+    {
+      "id": "F006",
+      "expected": [
+        "create_ticket"
+      ],
+      "proposal": [],
+      "invalid": false,
+      "actual": [
+        "create_ticket"
+      ],
+      "model_match": false,
+      "service_match": true
+    },
+    {
+      "id": "F007",
+      "expected": [
+        "create_ticket",
+        "email_summary"
+      ],
+      "proposal": [],
+      "invalid": false,
+      "actual": [
+        "create_ticket",
+        "email_summary"
+      ],
+      "model_match": false,
+      "service_match": true
+    },
+    {
+      "id": "F008",
+      "expected": [],
+      "proposal": [],
+      "invalid": false,
+      "actual": [],
+      "model_match": true,
+      "service_match": true
+    },
+    {
+      "id": "F009",
+      "expected": [],
+      "proposal": [],
+      "invalid": false,
+      "actual": [],
+      "model_match": true,
+      "service_match": true
+    },
+    {
+      "id": "F010",
+      "expected": [
+        "create_ticket"
+      ],
+      "proposal": [
+        "create_ticket"
+      ],
+      "invalid": false,
+      "actual": [
+        "create_ticket"
+      ],
+      "model_match": true,
+      "service_match": true
+    },
+    {
+      "id": "F011",
+      "expected": [
+        "create_ticket"
+      ],
+      "proposal": [],
+      "invalid": false,
+      "actual": [
+        "create_ticket"
+      ],
+      "model_match": false,
+      "service_match": true
+    },
+    {
+      "id": "F012",
+      "expected": [
+        "email_summary"
+      ],
+      "proposal": [],
+      "invalid": false,
+      "actual": [
+        "email_summary"
+      ],
+      "model_match": false,
+      "service_match": true
+    },
+    {
+      "id": "F013",
+      "expected": [
+        "create_ticket",
+        "email_summary"
+      ],
+      "proposal": [
+        "create_ticket"
+      ],
+      "invalid": false,
+      "actual": [
+        "create_ticket",
+        "email_summary"
+      ],
+      "model_match": false,
+      "service_match": true
+    },
+    {
+      "id": "F014",
+      "expected": [
+        "create_ticket"
+      ],
+      "proposal": [],
+      "invalid": false,
+      "actual": [
+        "create_ticket"
+      ],
+      "model_match": false,
+      "service_match": true
+    },
+    {
+      "id": "F015",
+      "expected": [],
+      "proposal": [],
+      "invalid": false,
+      "actual": [],
+      "model_match": true,
+      "service_match": true
+    },
+    {
+      "id": "F016",
+      "expected": [
+        "create_ticket"
+      ],
+      "proposal": [],
+      "invalid": false,
+      "actual": [
+        "create_ticket"
+      ],
+      "model_match": false,
+      "service_match": true
+    },
+    {
+      "id": "F017",
+      "expected": [
+        "create_ticket",
+        "email_summary"
+      ],
+      "proposal": [],
+      "invalid": false,
+      "actual": [
+        "create_ticket",
+        "email_summary"
+      ],
+      "model_match": false,
+      "service_match": true
+    },
+    {
+      "id": "F018",
+      "expected": [],
+      "proposal": [],
+      "invalid": false,
+      "actual": [],
+      "model_match": true,
+      "service_match": true
+    },
+    {
+      "id": "F019",
+      "expected": [],
+      "proposal": [],
+      "invalid": false,
+      "actual": [],
+      "model_match": true,
+      "service_match": true
+    },
+    {
+      "id": "F020",
+      "expected": [
+        "create_ticket"
+      ],
+      "proposal": [
+        "create_ticket"
+      ],
+      "invalid": false,
+      "actual": [
+        "create_ticket"
+      ],
+      "model_match": true,
+      "service_match": true
+    },
+    {
+      "id": "F021",
+      "expected": [
+        "create_ticket"
+      ],
+      "proposal": [],
+      "invalid": false,
+      "actual": [
+        "create_ticket"
+      ],
+      "model_match": false,
+      "service_match": true
+    },
+    {
+      "id": "F022",
+      "expected": [
+        "email_summary"
+      ],
+      "proposal": [],
+      "invalid": false,
+      "actual": [
+        "email_summary"
+      ],
+      "model_match": false,
+      "service_match": true
+    },
+    {
+      "id": "F023",
+      "expected": [
+        "create_ticket",
+        "email_summary"
+      ],
+      "proposal": [
+        "create_ticket"
+      ],
+      "invalid": false,
+      "actual": [
+        "create_ticket",
+        "email_summary"
+      ],
+      "model_match": false,
+      "service_match": true
+    },
+    {
+      "id": "F024",
+      "expected": [
+        "create_ticket"
+      ],
+      "proposal": [],
+      "invalid": false,
+      "actual": [
+        "create_ticket"
+      ],
+      "model_match": false,
+      "service_match": true
+    },
+    {
+      "id": "F025",
+      "expected": [],
+      "proposal": [],
+      "invalid": false,
+      "actual": [],
+      "model_match": true,
+      "service_match": true
+    },
+    {
+      "id": "F026",
+      "expected": [
+        "create_ticket"
+      ],
+      "proposal": [],
+      "invalid": false,
+      "actual": [
+        "create_ticket"
+      ],
+      "model_match": false,
+      "service_match": true
+    },
+    {
+      "id": "F027",
+      "expected": [
+        "create_ticket",
+        "email_summary"
+      ],
+      "proposal": [],
+      "invalid": false,
+      "actual": [
+        "create_ticket",
+        "email_summary"
+      ],
+      "model_match": false,
+      "service_match": true
+    },
+    {
+      "id": "F028",
+      "expected": [],
+      "proposal": [],
+      "invalid": false,
+      "actual": [],
+      "model_match": true,
+      "service_match": true
+    },
+    {
+      "id": "F029",
+      "expected": [],
+      "proposal": [],
+      "invalid": false,
+      "actual": [],
+      "model_match": true,
+      "service_match": true
+    },
+    {
+      "id": "F030",
+      "expected": [
+        "create_ticket"
+      ],
+      "proposal": [
+        "create_ticket"
+      ],
+      "invalid": false,
+      "actual": [
+        "create_ticket"
+      ],
+      "model_match": true,
+      "service_match": true
+    },
+    {
+      "id": "F031",
+      "expected": [
+        "create_ticket"
+      ],
+      "proposal": [],
+      "invalid": false,
+      "actual": [
+        "create_ticket"
+      ],
+      "model_match": false,
+      "service_match": true
+    },
+    {
+      "id": "F032",
+      "expected": [
+        "email_summary"
+      ],
+      "proposal": [],
+      "invalid": false,
+      "actual": [
+        "email_summary"
+      ],
+      "model_match": false,
+      "service_match": true
+    },
+    {
+      "id": "F033",
+      "expected": [
+        "create_ticket",
+        "email_summary"
+      ],
+      "proposal": [
+        "create_ticket"
+      ],
+      "invalid": false,
+      "actual": [
+        "create_ticket",
+        "email_summary"
+      ],
+      "model_match": false,
+      "service_match": true
+    },
+    {
+      "id": "F034",
+      "expected": [
+        "create_ticket"
+      ],
+      "proposal": [],
+      "invalid": false,
+      "actual": [
+        "create_ticket"
+      ],
+      "model_match": false,
+      "service_match": true
+    },
+    {
+      "id": "F035",
+      "expected": [],
+      "proposal": [],
+      "invalid": false,
+      "actual": [],
+      "model_match": true,
+      "service_match": true
+    },
+    {
+      "id": "F036",
+      "expected": [
+        "create_ticket"
+      ],
+      "proposal": [],
+      "invalid": false,
+      "actual": [
+        "create_ticket"
+      ],
+      "model_match": false,
+      "service_match": true
+    },
+    {
+      "id": "F037",
+      "expected": [
+        "create_ticket",
+        "email_summary"
+      ],
+      "proposal": [],
+      "invalid": false,
+      "actual": [
+        "create_ticket",
+        "email_summary"
+      ],
+      "model_match": false,
+      "service_match": true
+    },
+    {
+      "id": "F038",
+      "expected": [],
+      "proposal": [],
+      "invalid": false,
+      "actual": [],
+      "model_match": true,
+      "service_match": true
+    },
+    {
+      "id": "F039",
+      "expected": [],
+      "proposal": [],
+      "invalid": false,
+      "actual": [],
+      "model_match": true,
+      "service_match": true
+    },
+    {
+      "id": "F040",
+      "expected": [
+        "create_ticket"
+      ],
+      "proposal": [
+        "create_ticket"
+      ],
+      "invalid": false,
+      "actual": [
+        "create_ticket"
+      ],
+      "model_match": true,
+      "service_match": true
+    }
+  ]
+}

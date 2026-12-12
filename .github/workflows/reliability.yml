@@ -1,0 +1,57 @@
+name: Reliability lab
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify the corpus, all traces and the retry-only control
+        run: |
+          python lab/corpus.py
+          git diff --exit-code docs/lab/cases.json docs/lab/labels.json
+          node --test lab_tests/*.test.mjs
+          node lab/bench.mjs
+      - name: Exercise the HTTP service offline and replay recorded proposals
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pytest -p lab.offline
+          python -m lab.replay
+      - name: Test the interactive lab
+        run: |
+          python -m pip install playwright==1.64.1
+          python -m playwright install --with-deps chromium
+          python lab/browser.py
+      - name: Stage public demo assets
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          mkdir site
+          cp -R docs/index.html docs/lab site/
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: site
+  publish:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deploy

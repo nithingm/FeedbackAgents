@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Inject faults into a feedback agent, compare guarded and single-pass decisions, and inspect every retry.">
+<title>FeedbackAgents · Reliability lab</title>
+<link rel="icon" href="lab/icon.svg"><link rel="stylesheet" href="lab/style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a href="#overview" class="brand"><img src="lab/icon.svg" alt="" width="32" height="32">FeedbackAgents</a>
+  <nav><a href="#overview">Overview</a><a href="#trace">Trace explorer</a><a href="#study">Model study</a><a href="#method">Method</a></nav>
+  <a class="repo" href="https://github.com/nithingm/FeedbackAgents"><span data-icon="git"></span>GitHub <span aria-hidden="true">↗</span></a>
+</div></header>
+<main class="wrap">
+<section id="overview">
+  <div class="heading">
+    <div><div class="kicker"><i></i> INTERACTIVE SIMULATION</div>
+      <h1>Agent reliability lab</h1>
+      <p>Test how a feedback agent handles bad tool calls, invented facts and outages.</p></div>
+    <div class="actions"><button id="export" class="btn" aria-label="Download benchmark JSON"><span data-icon="download"></span>Export</button>
+    <button id="run" class="btn primary"><span data-icon="play"></span>Run benchmark</button></div>
+  </div>
+  <div id="status" role="status">Loading the local benchmark…</div>
+  <div id="metrics" class="card"></div>
+  <div class="layout">
+    <article class="card matrix">
+      <div class="section-head"><div><h2>Fault matrix</h2><p id="matrix-note">Select a cell to inspect one of 40 cases.</p></div>
+        <div class="toggle" id="views"><button data-view="compare">Change</button><button data-view="baseline">Baseline</button><button data-view="guarded">Guarded</button></div>
+      </div>
+      <div id="matrix"></div><div id="legend"></div>
+    </article>
+    <aside class="card control">
+      <h2><span data-icon="bolt"></span>Fault injector</h2>
+      <div class="pair"><label>Condition<select id="fault"></select></label><label>Case<select id="case"></select></label></div>
+      <div class="case-info" id="case-info"></div>
+      <div id="preview"></div>
+      <button id="inject" class="btn primary">Run & inspect <span data-icon="arrow"></span></button>
+    </aside>
+  </div>
+</section>
+<section id="trace">
+  <div class="section-head"><div><h2>Trace explorer</h2><p id="trace-note"></p></div>
+    <button class="btn" id="otlp"><span data-icon="download"></span>Export OTLP</button></div>
+  <div class="card timeline">
+    <div id="comparison"></div>
+    <div id="decision"></div>
+    <div id="events"></div>
+    <div class="foot">Virtual clock · Estimated tokens · Synthetic tool calls only</div>
+  </div>
+</section>
+<section id="study">
+  <div class="section-head"><div><h2>Local model study</h2><p>Recorded CPU inference · FLAN-T5-small · 40 feedback cases</p></div>
+  <a class="btn" href="lab/proposals.json">Raw predictions ↗</a></div>
+  <div class="card study"><div id="scores"></div>
+  <div class="explain"><h3>Can a model choose the right tools?</h3>
+  <p>We asked the model two yes-or-no questions per case. The Python service then checked ticket and email eligibility independently using supplied feedback fields and explicit customer statements.</p>
+  <p id="study-result"></p><details><summary>Inspect all 40 decisions</summary><div id="model-table"></div></details></div></div>
+</section>
+<section id="method">
+  <h2>How to read the results</h2>
+  <div class="card methods">
+    <div><h3>Paired fault tests</h3><p>Each of 40 synthetic cases runs in 10 conditions with both policies. The four messages share ten sets of structured facts. Faults are deliberately overrepresented. The single-pass baseline trusts proposals. The guarded workflow verifies evidence, retries, checks policy and deduplicates effects.</p><p>A separate <a href="lab/results.json"><u>retry-only run</u></a> passed 212 of 400 tasks (53%). It still produced all 84 extra actions.</p></div>
+    <div><h3>What counts as a pass?</h3><p>Actions must match a separate label exactly, without changed facts or duplicate effects. Conflicting instructions require review. A sustained outage safely holds all actions but still fails the task. No ticket or email leaves your browser.</p></div>
+    <div><h3>Cost and latency</h3><p>The simulator uses fixed event times and estimates one token per four UTF-8 bytes, rounded up per payload. Actual external API spend is $0. Change the hypothetical prices per million tokens to compare both workflows.</p>
+    <div class="rates"><label>Input ($)<input id="in-rate" type="number" value="1" min="0" max="10000" step="any"></label><label>Output ($)<input id="out-rate" type="number" min="0" max="10000" value="4" step="any"></label></div><p id="cost"></p></div>
+  </div>
+</section>
+<footer>FeedbackAgents <span>·</span> <a href="https://github.com/nithingm/FeedbackAgents#reproduce-the-results">Reproduce the results ↗</a></footer>
+</main>
+<div id="hint" role="tooltip" hidden></div>
+<script type="module" src="lab/app.mjs"></script>
+</body></html>
