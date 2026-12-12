@@ -2,7 +2,7 @@
 
 **[Try the decision lab](https://nithingm.github.io/FeedbackAgents/)** · [Duplicate ticket](https://nithingm.github.io/FeedbackAgents/?fault=lost_ack&case=F001) · [Model output](https://nithingm.github.io/FeedbackAgents/?case=F002&model=1) · [Benchmark](https://nithingm.github.io/FeedbackAgents/#bench)
 
-The customer says **“Do not email me.”** The planner claims permission. Turn on **Repeat on every attempt**, then change the proposal. Click any policy to inspect its tool calls and download its trace.
+The customer says **“Do not email me.”** The planner claims permission. [Make the error persist](https://nithingm.github.io/FeedbackAgents/?case=F001&fault=hallucination&plan=1111), then change the proposal. The URL preserves your experiment. Click a policy to inspect its calls and download its trace.
 
 ![An editable support record with three policies side by side](docs/lab/preview.png)
 

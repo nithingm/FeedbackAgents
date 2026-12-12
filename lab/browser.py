@@ -39,6 +39,10 @@ def check(browser,base,preview=False):
     page.click("#play")
     page.click("[data-change=repeat]")
     assert "Held for review" in page.inner_text("#outcomes")
+    assert "plan=1111" in page.url
+    page.reload()
+    page.wait_for_selector("#decision")
+    assert "Held for review" in page.inner_text("#outcomes")
     page.click("[data-change=consent]")
     page.click("[data-change=email]")
     assert page.locator(".outcome .good").count()==3

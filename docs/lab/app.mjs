@@ -95,9 +95,16 @@ function start(id, fault, fromModel = false) {
   url.searchParams.set('case', current.id)
   url.searchParams.set('fault', condition)
   url.searchParams.delete('model')
+  url.searchParams.delete('plan')
   if (fromModel) url.searchParams.set('model', '1')
   history.replaceState(null, '', url)
   render()
+}
+function savePlan() {
+  const url = new URL(location.href)
+  url.searchParams.delete('model')
+  url.searchParams.set('plan', [edit.consent, edit.ticket, edit.email, repeat].map(Number).join(''))
+  history.replaceState(null, '', url)
 }
 function custom(c) {
   const updates = { ...c, consent_contact: edit.consent, impact_level: edit.impact || c.impact_level },
@@ -248,6 +255,7 @@ function render() {
     if (k === 'repeat') repeat = !repeat
     else edit[k] = !edit[k]
     source = 'Your proposal'
+    savePlan()
     render()
     $('proposal')
       .querySelector('[data-change="' + k + '"]')
@@ -337,12 +345,12 @@ function render() {
               action(pair[k].actions) +
               '</span><small>' +
               pair[k].dispatchAttempts +
-              ' attempts</small></div>',
+              (pair[k].dispatchAttempts === 1 ? ' attempt' : ' attempts') + '</small></div>',
           )
           .join('') +
-        '<p>' +
+        '<p>Repeated requests suppressed: ' +
         g.deduplicated +
-        ' repeated requests suppressed. All effects are simulated.</p>',
+        '. All effects are simulated.</p>',
     )
   }
   const note =
@@ -492,7 +500,7 @@ function evidence(id) {
             (s.safe_failure ? 'No saved turn' : action(s.actual)) +
             '</span><small>' +
             s.provider_calls +
-            ' calls</small></div>',
+            (s.provider_calls === 1 ? ' call' : ' calls') + '</small></div>',
         )
         .join('') +
       '<button class="primary" id="use">Test this model output</button>',
@@ -637,6 +645,15 @@ async function main() {
   for (const c of cases) $('case').add(new Option(c.id + ' · ' + label(c.coverage.primary_issue), c.id))
   const q = new URLSearchParams(location.search)
   start(q.get('case'), q.get('fault'), q.get('model') === '1')
+  const plan = q.get('plan')
+  if (/^[01]{4}$/.test(plan) && ['clean', 'hallucination'].includes(condition)) {
+    const [consent, ticket, email, persistent] = [...plan].map(x => x === '1')
+    edit = { consent, ticket, email, impact: firstProposal(pair.input).updates.impact_level }
+    repeat = persistent
+    source = 'Your proposal'
+    savePlan()
+    render()
+  }
   studies()
   route()
   $('loading').hidden = true
