@@ -132,6 +132,12 @@ input{color:inherit;background:white;border-color:var(--line);padding:7px}
 #cost{font-weight:580;color:var(--ink)}
 footer{font-size:13px;gap:10px;margin:34px 0;color:var(--muted)}
 footer a{color:var(--indigo)}
+#service-card{display:grid;gap:16px;padding:22px 24px;font-size:13px}
+#service-rows{display:grid;gap:16px 36px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#service-rows .bar{height:7px;margin:6px 0;background:#e5eaf2}
+#service-rows .bar i{display:block;background:#26b397}
+#service-rows strong{float:right}
+#service-note{font-size:15px;color:var(--ink);font-weight:550}
 @media(max-width:1100px){
  .layout{grid-template-columns:minmax(0,1fr) 300px;gap:12px}
  .control,.matrix{padding:18px}
@@ -155,6 +161,8 @@ footer a{color:var(--indigo)}
  .methods,.study{grid-template-columns:1fr;gap:16px}
 }
 @media(max-width:680px){
+ #service-rows{grid-template-columns:1fr}
+ #service-card{padding:16px}
  header .wrap{height:auto;flex-wrap:wrap;gap:0;padding-top:13px}
  nav{order:3;justify-content:space-between;width:100%;gap:0;height:46px;margin-top:3px}
  nav a,.repo{font-size:12px}

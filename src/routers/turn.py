@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from src.models.requests import TurnRequest
 from src.models.responses import TurnResponse, SessionResponse
 from src.services.turn_service import turn_service
+from src.services.llm_service import LLMServiceError, LLMResponseError
 from src.services.session_service import session_service
 from src.middleware.auth import verify_api_key
 from src.utils.logging import log_request, log_response, log_error
@@ -34,6 +35,8 @@ async def process_turn(
         400: Validation errors
         401: Missing/invalid API key
         422: LLM output invalid after retry
+        502: Provider rejected the request
+        503: Provider unavailable after retry
         500: Internal server error
     """
     start_time = time.time()
@@ -65,7 +68,13 @@ async def process_turn(
         
         return response
         
-    except ValueError as e:
+    except LLMServiceError as e:
+        temporary = e.reason == "provider_unavailable"
+        raise HTTPException(
+            status_code=503 if temporary else 502,
+            detail="Model temporarily unavailable" if temporary else "Model request failed",
+        ) from None
+    except LLMResponseError as e:
         # LLM validation error
         log_error(
             error_type="llm_validation_error",
@@ -75,8 +84,8 @@ async def process_turn(
         )
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=f"LLM output invalid: {str(e)}"
-        )
+            detail="Invalid model response"
+        ) from None
     except Exception as e:
         # Internal server error
         log_error(

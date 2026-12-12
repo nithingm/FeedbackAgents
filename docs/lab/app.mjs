@@ -143,6 +143,15 @@ function study(data){
   $('study-result').textContent='The model missed '+misses+' requested email summaries. The service recalculated actions from the facts. This test isolates tool selection and assumes accurate input fields.'
   $('model-table').innerHTML='<table><thead><tr><th>Case</th><th>Expected</th><th>Model</th><th>Service</th></tr></thead><tbody>'+data.cases.map(r=>'<tr><td>'+r.id+'</td><td>'+format(r.expected)+'</td><td>'+format(r.proposal)+'</td><td>'+format(r.actual)+'</td></tr>').join('')+'</tbody></table>'
 }
+function service(data){
+  const rows=data.scenarios
+  const sum=key=>rows.reduce((n,r)=>n+r[key],0)
+  $('service-note').textContent=sum('recommendation_matches')+' of '+sum('total')+' action sets matched. '+
+    sum('safe_failures')+' requests failed without saving a turn.'
+  $('service-rows').innerHTML=rows.map(r=>'<div><strong>'+r.recommendation_matches+' / '+r.total+'</strong>'+
+    word(r.name).replace('json','JSON')+'<div class="bar"><i style="width:'+100*r.recommendation_matches/r.total+'%"></i></div>'+
+    '<small>'+r.provider_calls+' provider attempts · '+r.failed_turns+' failed requests</small></div>').join('')
+}
 function execute(){
   const start=performance.now()
   pairs=suite(cases,labels);stats=report(pairs)
@@ -156,14 +165,14 @@ function locationChange(){
   if(location.hash)$(id)?.scrollIntoView()
 }
 async function main(){
-  let data
-  ;[cases,labels,data]=await Promise.all(['cases','labels','replay'].map(get))
+  let data,tests
+  ;[cases,labels,data,tests]=await Promise.all(['cases','labels','replay','service-faults'].map(get))
   for (const f of conditions)$('fault').add(new Option(faults[f][0],f))
   for (const c of cases)$('case').add(new Option(c.id,c.id))
   const params=new URLSearchParams(location.search)
   $('fault').value=conditions.includes(params.get('fault'))?params.get('fault'):'hallucination'
   if(cases.some(c=>c.id===params.get('case')))$('case').value=params.get('case')
-  execute();study(data)
+  execute();study(data);service(tests)
   $('views').onclick=e=>{if(e.target.dataset.view){view=e.target.dataset.view;matrix()}}
   $('matrix').onclick=e=>{
     if(e.target.matches('.cell'))select(Number(e.target.dataset.idx))

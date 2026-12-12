@@ -18,6 +18,12 @@ Retries recovered 120 tasks but left every extra action in place. Checking custo
 
 The browser runs a **deterministic fault simulation** with scripted agents and synthetic tools. Each workflow sees 40 cases under ten conditions. Faults are intentionally frequent. These rates and virtual timings describe the test design. They do not predict live service performance. Select any matrix cell to inspect its trace or export OpenTelemetry JSON. No email, tickets or external model calls leave the browser.
 
+## Testing the Python service
+
+The [service fault study](https://nithingm.github.io/FeedbackAgents/#service) injects responses at the model client boundary and runs the real parser, retry logic and action policy. Each of 40 synthetic cases runs under eight conditions. An initial timeout or malformed reply permits one retry. Persistent failures return no recommendation and save no turn. Transient provider exhaustion returns HTTP 503, permanent provider rejection returns 502 and repeated invalid output returns 422.
+
+The [recorded runs](docs/lab/service-faults.json) include per-case decisions and provider attempt counts. Local timings exclude retry sleeps, network and Redis. An invented address or permission cannot override the tested user statements. Free-text consent still has [limitations](docs/lab/service.md).
+
 ## Recorded model experiment
 
 In a separate CPU run, [FLAN-T5-small](docs/lab/proposals.json) chose the exact action set in **16/40** cases. Replaying its proposals through the [Python service](src/services/turn_service.py) yielded **40/40** matching recommendations. The service recomputes actions using supplied structured facts and contact evidence from synthetic user statements. The result depends on those inputs. The [replay](docs/lab/replay.json) is a regression check for the policy, with no live provider or Redis dependency.
@@ -34,6 +40,7 @@ node lab/bench.mjs
 python -m pip install -r requirements.txt
 python -m pytest -p lab.offline
 python -m lab.replay
+python -m lab.service_faults
 python -m pip install playwright==1.64.1
 python -m playwright install chromium
 python lab/browser.py

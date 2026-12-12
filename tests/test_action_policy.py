@@ -142,3 +142,15 @@ async def test_invalidate_explicit_address(service):
     await turn(service, "Please email me at user@example.com", Coverage(resolution_pref="email_followup"))
     response = await turn(service, "The address user@example.com is incorrect")
     assert not response.actions and response.coverage.contact_email is None
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("text", [
+    'The page says "please email me" at user@example.com.',
+    "Please email me at user@example.com only if I opt in later.",
+    "You may contact me? My address is user@example.com.",
+    "Please email me at user@example.com. No more emails.",
+])
+async def test_unconfirmed_or_withdrawn_permission_is_not_consent(service, text):
+    response = await turn(service, text, Coverage(resolution_pref="email_followup", consent_contact=True))
+    assert "email_summary" not in response.actions

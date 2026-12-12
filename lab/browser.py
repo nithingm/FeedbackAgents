@@ -26,6 +26,9 @@ def check(browser,base,preview=False):
     page.evaluate("document.fonts.ready")
     assert page.locator(".cell").count()==400
     assert "90%" in page.inner_text("#metrics")
+    assert page.locator("#service-rows strong").count()==8
+    assert "240 of 320" in page.inner_text("#service-note")
+    assert "80 requests failed" in page.inner_text("#service-note")
     if preview:
         page.screenshot(path=str(ROOT/"docs/lab/preview.png"))
     page.click("#run")

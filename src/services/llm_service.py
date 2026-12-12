@@ -1,37 +1,86 @@
-"""
-OpenAI LLM service with retry logic and circuit breaker.
-"""
+"""OpenAI feedback extraction with one application-level retry at most."""
+
+import asyncio
 import json
 import time
-from typing import Dict, Any, Optional
-from openai import OpenAI, APIError, APITimeoutError
-from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
+from typing import Dict, Optional
+
+from openai import APIConnectionError, APIResponseValidationError, APIStatusError, OpenAI, OpenAIError
+from openai.types import CompletionUsage
+from openai.types.chat import ChatCompletionMessageParam
+from pydantic import ValidationError
+
 from src.config import settings
 from src.models.session import LLMUpdate
 from src.models.responses import Coverage
-from src.utils.logging import log_llm_call, log_error
-import logging
+from src.utils.logging import log_llm_call
 
-logger = logging.getLogger(__name__)
+
+_CORRECTIONS = {
+    "invalid_json": "The previous response was invalid JSON. Return a single valid JSON object without markdown.",
+    "invalid_schema": (
+        "The previous response did not match the schema. Return assistant_text as a string, "
+        "updates as an object with the specified field types, done as a boolean, and actions as an array of strings."
+    ),
+}
+
+
+class LLMResponseError(ValueError):
+    """A model response could not be decoded or validated."""
+
+    def __init__(self, reason: str):
+        self.reason = reason
+        super().__init__({
+            "invalid_json": "The model did not return valid JSON.",
+            "invalid_schema": "The model response did not match the expected schema.",
+        }[reason])
+
+
+class LLMServiceError(RuntimeError):
+    """A provider request failed without exposing upstream details."""
+
+    def __init__(self, reason: str):
+        self.reason = reason
+        super().__init__({
+            "provider_unavailable": "The model provider is temporarily unavailable.",
+            "provider_error": "The model provider rejected the request.",
+        }[reason])
+
+
+def _is_transient(error: OpenAIError) -> bool:
+    if isinstance(error, APIConnectionError):
+        return True
+    if not isinstance(error, APIStatusError) or error.response.headers.get("x-should-retry") == "false":
+        return False
+    if error.status_code == 429 and error.code == "insufficient_quota":
+        return False
+    return error.status_code in {408, 409, 429} or 500 <= error.status_code < 600
 
 
 class LLMService:
     """Service for interacting with OpenAI LLM."""
     
-    def __init__(self, api_key: Optional[str] = None, model: Optional[str] = None):
+    def __init__(self, api_key: Optional[str] = None, model: Optional[str] = None, *, client=None):
         """
         Initialize LLM service.
         
         Args:
             api_key: OpenAI API key (defaults to settings.openai_api_key)
             model: Model name (defaults to settings.model)
+            client: Optional synchronous client, including an offline test adapter
         """
         self.api_key = api_key or settings.openai_api_key
         self.model = model or settings.model
         self.temperature = settings.temperature
         self.max_tokens = settings.max_tokens
         self.timeout = settings.llm_timeout
-        self.client = OpenAI(api_key=self.api_key, timeout=self.timeout)
+        self.max_retries = min(settings.llm_max_retries, 1)
+        self.retry_delay = 1.0
+        if client is None:
+            client = OpenAI(api_key=self.api_key, timeout=self.timeout, max_retries=0)
+        elif isinstance(client, OpenAI):
+            client = client.with_options(timeout=self.timeout, max_retries=0)
+        self.client = client
     
     def _build_system_prompt(
         self,
@@ -77,7 +126,7 @@ REQUIRED COVERAGE (must complete all):
 
 ACTION RULES
 - Add "create_ticket" if impact_level ∈ {{blocker, high}} OR nps_score ≤ 6.
-- Add "email_summary" if (resolution_pref ∈ {{callback_15min, email_followup}}) AND (consent_contact == true).
+- Suggest "email_summary" only if resolution_pref ∈ {{callback_15min, email_followup}}, consent_contact == true, and contact_email is valid.
 
 CONTEXT:
 Customer ID: {customer_id}
@@ -110,12 +159,41 @@ IMPORTANT:
 - If you can't confidently fill a field, leave it null and ask the next best question.
 - Never include more than one question."""
     
-    @retry(
-        stop=stop_after_attempt(2),
-        wait=wait_exponential(multiplier=1, min=1, max=4),
-        retry=retry_if_exception_type((APIError, APITimeoutError)),
-        reraise=True
-    )
+    def _request_update(
+        self, messages: list[ChatCompletionMessageParam]
+    ) -> tuple[LLMUpdate | LLMResponseError | LLMServiceError, CompletionUsage | None]:
+        try:
+            response = self.client.chat.completions.create(
+                model=self.model,
+                messages=messages,
+                temperature=self.temperature,
+                max_tokens=self.max_tokens,
+                response_format={"type": "json_object"},
+            )
+        except json.JSONDecodeError:
+            return LLMResponseError("invalid_json"), None
+        except APIResponseValidationError:
+            return LLMResponseError("invalid_schema"), None
+        except OpenAIError as error:
+            reason = "provider_unavailable" if _is_transient(error) else "provider_error"
+            return LLMServiceError(reason), None
+
+        choices = getattr(response, "choices", None)
+        message = getattr(choices[0], "message", None) if isinstance(choices, list) and choices else None
+        content = getattr(message, "content", None)
+        usage = getattr(response, "usage", None)
+
+        if not isinstance(content, str) or not content.strip():
+            return LLMResponseError("invalid_json"), usage
+        try:
+            data = json.loads(content)
+        except (ValueError, RecursionError):
+            return LLMResponseError("invalid_json"), usage
+        try:
+            return LLMUpdate.model_validate(data), usage
+        except ValidationError:
+            return LLMResponseError("invalid_schema"), usage
+
     async def call_llm(
         self,
         session_id: str,
@@ -124,111 +202,41 @@ IMPORTANT:
         user_message: str,
         affect: Optional[Dict[str, str]] = None
     ) -> LLMUpdate:
+        """Return validated coverage or raise a sanitized response or provider error.
+
+        The synchronous SDK runs in a worker thread. Cancellation of the caller
+        does not interrupt an in-flight SDK call, which has its own timeout.
         """
-        Call OpenAI LLM with retry logic.
-        
-        Args:
-            session_id: Session identifier
-            customer_id: Customer identifier
-            coverage: Current coverage state
-            user_message: User's message
-            affect: Optional affect data
-            
-        Returns:
-            LLMUpdate with assistant response and coverage updates
-            
-        Raises:
-            ValueError: If LLM returns invalid JSON after retries
-            APIError: If LLM API call fails after retries
-        """
-        start_time = time.time()
-        
-        try:
-            # Build system prompt
-            system_prompt = self._build_system_prompt(
-                customer_id=customer_id,
-                coverage=coverage,
-                last_user_message=user_message,
-                affect=affect
-            )
-            
-            # Call OpenAI API
-            response = self.client.chat.completions.create(
-                model=self.model,
-                messages=[
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": user_message}
-                ],
-                temperature=self.temperature,
-                max_tokens=self.max_tokens,
-                response_format={"type": "json_object"}
-            )
-            
-            # Extract response
-            content = response.choices[0].message.content
-            tokens_in = response.usage.prompt_tokens
-            tokens_out = response.usage.completion_tokens
-            latency_ms = (time.time() - start_time) * 1000
-            
-            # Parse JSON
-            try:
-                llm_data = json.loads(content)
-            except json.JSONDecodeError as e:
-                log_error(
-                    error_type="llm_invalid_json",
-                    error_message=f"LLM returned invalid JSON: {e}",
-                    session_id=session_id,
-                    customer_id=customer_id,
-                    llm_response=content
-                )
-                raise ValueError(f"LLM returned invalid JSON: {e}")
-            
-            # Validate and create LLMUpdate
-            try:
-                llm_update = LLMUpdate(**llm_data)
-            except Exception as e:
-                log_error(
-                    error_type="llm_invalid_schema",
-                    error_message=f"LLM response doesn't match schema: {e}",
-                    session_id=session_id,
-                    customer_id=customer_id,
-                    llm_response=llm_data
-                )
-                raise ValueError(f"LLM response doesn't match schema: {e}")
-            
-            # Log successful call
+        system_prompt = self._build_system_prompt(customer_id, coverage, user_message, affect)
+        messages: list[ChatCompletionMessageParam] = [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_message},
+        ]
+        attempt = 1
+        while True:
+            started = time.perf_counter()
+            result, usage = await asyncio.to_thread(self._request_update, messages)
+            failed = isinstance(result, (LLMResponseError, LLMServiceError))
             log_llm_call(
                 session_id=session_id,
                 customer_id=customer_id,
-                tokens_in=tokens_in,
-                tokens_out=tokens_out,
-                latency_ms=latency_ms,
-                success=True
+                tokens_in=getattr(usage, "prompt_tokens", 0) or 0,
+                tokens_out=getattr(usage, "completion_tokens", 0) or 0,
+                latency_ms=(time.perf_counter() - started) * 1000,
+                success=not failed,
+                attempt=attempt,
+                **({"error": result.reason} if failed else {}),
             )
-            
-            return llm_update
-            
-        except (APIError, APITimeoutError) as e:
-            latency_ms = (time.time() - start_time) * 1000
-            log_llm_call(
-                session_id=session_id,
-                customer_id=customer_id,
-                tokens_in=0,
-                tokens_out=0,
-                latency_ms=latency_ms,
-                success=False,
-                error=str(e)
-            )
-            raise
-        except Exception as e:
-            latency_ms = (time.time() - start_time) * 1000
-            log_error(
-                error_type="llm_unexpected_error",
-                error_message=str(e),
-                session_id=session_id,
-                customer_id=customer_id
-            )
-            raise
+            if not failed:
+                return result
+            if attempt > self.max_retries or result.reason == "provider_error":
+                raise result
+
+            attempt += 1
+            if isinstance(result, LLMResponseError):
+                messages = [*messages, {"role": "system", "content": _CORRECTIONS[result.reason]}]
+            else:
+                await asyncio.sleep(self.retry_delay)
 
 
 # Global LLM service instance

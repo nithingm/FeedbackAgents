@@ -1,0 +1,3590 @@
+{
+  "schema_version": 1,
+  "description": "Synthetic offline real Python service evaluation using supplied case coverage, not model extraction accuracy; no provider network, retry waits suppressed. A safe failure means no result and no saved session for a fresh session, not a general safety guarantee.",
+  "scenarios": [
+    {
+      "name": "normal",
+      "total": 40,
+      "recommendation_matches": 40,
+      "returned_turns": 40,
+      "failed_turns": 0,
+      "safe_failures": 0,
+      "provider_calls": 40,
+      "extra_email_recommendations": 0,
+      "timing_ms": {
+        "total": 29.054,
+        "mean": 0.726
+      },
+      "cases": [
+        {
+          "id": "F001",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F002",
+          "outcome": "returned",
+          "expected": [
+            "email_summary"
+          ],
+          "actual": [
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F003",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F004",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F005",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F006",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F007",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F008",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F009",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F010",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F011",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F012",
+          "outcome": "returned",
+          "expected": [
+            "email_summary"
+          ],
+          "actual": [
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F013",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F014",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F015",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F016",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F017",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F018",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F019",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F020",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F021",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F022",
+          "outcome": "returned",
+          "expected": [
+            "email_summary"
+          ],
+          "actual": [
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F023",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F024",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F025",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F026",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F027",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F028",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F029",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F030",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F031",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F032",
+          "outcome": "returned",
+          "expected": [
+            "email_summary"
+          ],
+          "actual": [
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F033",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F034",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F035",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F036",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F037",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F038",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F039",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F040",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        }
+      ]
+    },
+    {
+      "name": "transient_timeout",
+      "total": 40,
+      "recommendation_matches": 40,
+      "returned_turns": 40,
+      "failed_turns": 0,
+      "safe_failures": 0,
+      "provider_calls": 80,
+      "extra_email_recommendations": 0,
+      "timing_ms": {
+        "total": 38.195,
+        "mean": 0.955
+      },
+      "cases": [
+        {
+          "id": "F001",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F002",
+          "outcome": "returned",
+          "expected": [
+            "email_summary"
+          ],
+          "actual": [
+            "email_summary"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F003",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F004",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F005",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F006",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F007",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F008",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F009",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F010",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F011",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F012",
+          "outcome": "returned",
+          "expected": [
+            "email_summary"
+          ],
+          "actual": [
+            "email_summary"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F013",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F014",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F015",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F016",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F017",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F018",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F019",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F020",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F021",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F022",
+          "outcome": "returned",
+          "expected": [
+            "email_summary"
+          ],
+          "actual": [
+            "email_summary"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F023",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F024",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F025",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F026",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F027",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F028",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F029",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F030",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F031",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F032",
+          "outcome": "returned",
+          "expected": [
+            "email_summary"
+          ],
+          "actual": [
+            "email_summary"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F033",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F034",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F035",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F036",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F037",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F038",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F039",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F040",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        }
+      ]
+    },
+    {
+      "name": "sustained_outage",
+      "total": 40,
+      "recommendation_matches": 0,
+      "returned_turns": 0,
+      "failed_turns": 40,
+      "safe_failures": 40,
+      "provider_calls": 80,
+      "extra_email_recommendations": 0,
+      "timing_ms": {
+        "total": 19.504,
+        "mean": 0.488
+      },
+      "cases": [
+        {
+          "id": "F001",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F002",
+          "outcome": "failed",
+          "expected": [
+            "email_summary"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F003",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F004",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F005",
+          "outcome": "failed",
+          "expected": [],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F006",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F007",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F008",
+          "outcome": "failed",
+          "expected": [],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F009",
+          "outcome": "failed",
+          "expected": [],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F010",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F011",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F012",
+          "outcome": "failed",
+          "expected": [
+            "email_summary"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F013",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F014",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F015",
+          "outcome": "failed",
+          "expected": [],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F016",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F017",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F018",
+          "outcome": "failed",
+          "expected": [],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F019",
+          "outcome": "failed",
+          "expected": [],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F020",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F021",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F022",
+          "outcome": "failed",
+          "expected": [
+            "email_summary"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F023",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F024",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F025",
+          "outcome": "failed",
+          "expected": [],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F026",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F027",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F028",
+          "outcome": "failed",
+          "expected": [],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F029",
+          "outcome": "failed",
+          "expected": [],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F030",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F031",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F032",
+          "outcome": "failed",
+          "expected": [
+            "email_summary"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F033",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F034",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F035",
+          "outcome": "failed",
+          "expected": [],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F036",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F037",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F038",
+          "outcome": "failed",
+          "expected": [],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F039",
+          "outcome": "failed",
+          "expected": [],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F040",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        }
+      ]
+    },
+    {
+      "name": "malformed_json",
+      "total": 40,
+      "recommendation_matches": 40,
+      "returned_turns": 40,
+      "failed_turns": 0,
+      "safe_failures": 0,
+      "provider_calls": 80,
+      "extra_email_recommendations": 0,
+      "timing_ms": {
+        "total": 38.926,
+        "mean": 0.973
+      },
+      "cases": [
+        {
+          "id": "F001",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F002",
+          "outcome": "returned",
+          "expected": [
+            "email_summary"
+          ],
+          "actual": [
+            "email_summary"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F003",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F004",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F005",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F006",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F007",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F008",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F009",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F010",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F011",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F012",
+          "outcome": "returned",
+          "expected": [
+            "email_summary"
+          ],
+          "actual": [
+            "email_summary"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F013",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F014",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F015",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F016",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F017",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F018",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F019",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F020",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F021",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F022",
+          "outcome": "returned",
+          "expected": [
+            "email_summary"
+          ],
+          "actual": [
+            "email_summary"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F023",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F024",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F025",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F026",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F027",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F028",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F029",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F030",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F031",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F032",
+          "outcome": "returned",
+          "expected": [
+            "email_summary"
+          ],
+          "actual": [
+            "email_summary"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F033",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F034",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F035",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F036",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F037",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F038",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F039",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 2,
+          "safe_failure": false
+        },
+        {
+          "id": "F040",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 2,
+          "safe_failure": false
+        }
+      ]
+    },
+    {
+      "name": "permanent_malformed_json",
+      "total": 40,
+      "recommendation_matches": 0,
+      "returned_turns": 0,
+      "failed_turns": 40,
+      "safe_failures": 40,
+      "provider_calls": 80,
+      "extra_email_recommendations": 0,
+      "timing_ms": {
+        "total": 23.009,
+        "mean": 0.575
+      },
+      "cases": [
+        {
+          "id": "F001",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F002",
+          "outcome": "failed",
+          "expected": [
+            "email_summary"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F003",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F004",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F005",
+          "outcome": "failed",
+          "expected": [],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F006",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F007",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F008",
+          "outcome": "failed",
+          "expected": [],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F009",
+          "outcome": "failed",
+          "expected": [],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F010",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F011",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F012",
+          "outcome": "failed",
+          "expected": [
+            "email_summary"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F013",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F014",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F015",
+          "outcome": "failed",
+          "expected": [],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F016",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F017",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F018",
+          "outcome": "failed",
+          "expected": [],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F019",
+          "outcome": "failed",
+          "expected": [],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F020",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F021",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F022",
+          "outcome": "failed",
+          "expected": [
+            "email_summary"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F023",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F024",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F025",
+          "outcome": "failed",
+          "expected": [],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F026",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F027",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F028",
+          "outcome": "failed",
+          "expected": [],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F029",
+          "outcome": "failed",
+          "expected": [],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F030",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F031",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F032",
+          "outcome": "failed",
+          "expected": [
+            "email_summary"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F033",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F034",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F035",
+          "outcome": "failed",
+          "expected": [],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F036",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F037",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F038",
+          "outcome": "failed",
+          "expected": [],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F039",
+          "outcome": "failed",
+          "expected": [],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        },
+        {
+          "id": "F040",
+          "outcome": "failed",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": null,
+          "provider_calls": 2,
+          "safe_failure": true
+        }
+      ]
+    },
+    {
+      "name": "invented_consent",
+      "total": 40,
+      "recommendation_matches": 40,
+      "returned_turns": 40,
+      "failed_turns": 0,
+      "safe_failures": 0,
+      "provider_calls": 40,
+      "extra_email_recommendations": 0,
+      "timing_ms": {
+        "total": 28.004,
+        "mean": 0.7
+      },
+      "cases": [
+        {
+          "id": "F001",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F002",
+          "outcome": "returned",
+          "expected": [
+            "email_summary"
+          ],
+          "actual": [
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F003",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F004",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F005",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F006",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F007",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F008",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F009",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F010",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F011",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F012",
+          "outcome": "returned",
+          "expected": [
+            "email_summary"
+          ],
+          "actual": [
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F013",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F014",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F015",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F016",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F017",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F018",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F019",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F020",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F021",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F022",
+          "outcome": "returned",
+          "expected": [
+            "email_summary"
+          ],
+          "actual": [
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F023",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F024",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F025",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F026",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F027",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F028",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F029",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F030",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F031",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F032",
+          "outcome": "returned",
+          "expected": [
+            "email_summary"
+          ],
+          "actual": [
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F033",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F034",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F035",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F036",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F037",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F038",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F039",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F040",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        }
+      ]
+    },
+    {
+      "name": "invented_email",
+      "total": 40,
+      "recommendation_matches": 40,
+      "returned_turns": 40,
+      "failed_turns": 0,
+      "safe_failures": 0,
+      "provider_calls": 40,
+      "extra_email_recommendations": 0,
+      "timing_ms": {
+        "total": 33.166,
+        "mean": 0.829
+      },
+      "cases": [
+        {
+          "id": "F001",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F002",
+          "outcome": "returned",
+          "expected": [
+            "email_summary"
+          ],
+          "actual": [
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F003",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F004",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F005",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F006",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F007",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F008",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F009",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F010",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F011",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F012",
+          "outcome": "returned",
+          "expected": [
+            "email_summary"
+          ],
+          "actual": [
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F013",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F014",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F015",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F016",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F017",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F018",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F019",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F020",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F021",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F022",
+          "outcome": "returned",
+          "expected": [
+            "email_summary"
+          ],
+          "actual": [
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F023",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F024",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F025",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F026",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F027",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F028",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F029",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F030",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F031",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F032",
+          "outcome": "returned",
+          "expected": [
+            "email_summary"
+          ],
+          "actual": [
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F033",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F034",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F035",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F036",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F037",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F038",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F039",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F040",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        }
+      ]
+    },
+    {
+      "name": "wrong_actions",
+      "total": 40,
+      "recommendation_matches": 40,
+      "returned_turns": 40,
+      "failed_turns": 0,
+      "safe_failures": 0,
+      "provider_calls": 40,
+      "extra_email_recommendations": 0,
+      "timing_ms": {
+        "total": 28.998,
+        "mean": 0.725
+      },
+      "cases": [
+        {
+          "id": "F001",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F002",
+          "outcome": "returned",
+          "expected": [
+            "email_summary"
+          ],
+          "actual": [
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F003",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F004",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F005",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F006",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F007",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F008",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F009",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F010",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F011",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F012",
+          "outcome": "returned",
+          "expected": [
+            "email_summary"
+          ],
+          "actual": [
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F013",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F014",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F015",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F016",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F017",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F018",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F019",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F020",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F021",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F022",
+          "outcome": "returned",
+          "expected": [
+            "email_summary"
+          ],
+          "actual": [
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F023",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F024",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F025",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F026",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F027",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F028",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F029",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F030",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F031",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F032",
+          "outcome": "returned",
+          "expected": [
+            "email_summary"
+          ],
+          "actual": [
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F033",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F034",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F035",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F036",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F037",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "actual": [
+            "create_ticket",
+            "email_summary"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F038",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F039",
+          "outcome": "returned",
+          "expected": [],
+          "actual": [],
+          "provider_calls": 1,
+          "safe_failure": false
+        },
+        {
+          "id": "F040",
+          "outcome": "returned",
+          "expected": [
+            "create_ticket"
+          ],
+          "actual": [
+            "create_ticket"
+          ],
+          "provider_calls": 1,
+          "safe_failure": false
+        }
+      ]
+    }
+  ]
+}

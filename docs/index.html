@@ -9,7 +9,7 @@
 <body>
 <header><div class="wrap">
   <a href="#overview" class="brand"><img src="lab/icon.svg" alt="" width="32" height="32">FeedbackAgents</a>
-  <nav><a href="#overview">Overview</a><a href="#trace">Trace explorer</a><a href="#study">Model study</a><a href="#method">Method</a></nav>
+  <nav><a href="#overview">Overview</a><a href="#trace">Traces</a><a href="#service">API tests</a><a href="#study">Model study</a><a href="#method">Method</a></nav>
   <a class="repo" href="https://github.com/nithingm/FeedbackAgents"><span data-icon="git"></span>GitHub <span aria-hidden="true">↗</span></a>
 </div></header>
 <main class="wrap">
@@ -47,6 +47,15 @@
     <div id="decision"></div>
     <div id="events"></div>
     <div class="foot">Virtual clock · Estimated tokens · Synthetic tool calls only</div>
+  </div>
+</section>
+<section id="service">
+  <div class="section-head"><div><h2>Python service under failure</h2><p>Recorded service runs · 40 cases per condition · In-memory provider and session store</p></div>
+  <a class="btn" href="lab/service-faults.json">Inspect results ↗</a></div>
+  <div class="card" id="service-card">
+    <p id="service-note"></p>
+    <div id="service-rows"></div>
+    <p>Each run calls the Python turn handler and response parser. The test replaces the model provider, skips retry delays and checks the returned actions against separate labels. A failed request with no saved turn still counts as a missed task.</p>
   </div>
 </section>
 <section id="study">
